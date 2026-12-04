@@ -1,0 +1,93 @@
+---
+import { SITE, NAV, waLink } from "../config/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="ft">
+  <div class="container ft__grid">
+    <div class="ft__brand">
+      <span class="ft__name">Plenamare</span>
+      <p class="ft__tag">{SITE.tagline}</p>
+      <p class="ft__mini">
+        A gente fica com a espera. A vida volta pra você.
+      </p>
+    </div>
+
+    <nav class="ft__col" aria-label="Navegação do rodapé">
+      <h4>Navegue</h4>
+      {NAV.map((i) => <a href={i.href}>{i.label}</a>)}
+    </nav>
+
+    <div class="ft__col">
+      <h4>Fale com a gente</h4>
+      <a href={waLink()} target="_blank" rel="noopener">WhatsApp oficial</a>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <p class="ft__note">
+        A Plenamare tem <strong>um só número</strong> oficial e
+        <strong>nunca pede dinheiro, senha ou código</strong>.
+      </p>
+    </div>
+
+    <div class="ft__col">
+      <h4>A empresa</h4>
+      <a href="/e-seguro">É seguro?</a>
+      <a href="/quem-somos">Quem somos</a>
+      <a href="/privacidade">Privacidade</a>
+      <a href="/termos">Termos de uso</a>
+    </div>
+  </div>
+
+  <div class="container ft__legal">
+    <p>
+      © {year} Plenamare · {SITE.legal.razaoSocial} · CNPJ {SITE.legal.cnpj}
+    </p>
+    <p class="ft__disclaimer">
+      A Plenamare não é escritório de advocacia e não incentiva ninguém a entrar
+      com processo. Compramos processos trabalhistas já ganhos e pagamos no Pix.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .ft {
+    background: var(--c-sereno);
+    color: var(--c-leveza-300);
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.5rem) 2rem;
+    margin-top: var(--space-section);
+  }
+  .ft__grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.2fr 1fr;
+    gap: 2.5rem 2rem;
+  }
+  .ft__name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: #fff;
+    font-weight: 600;
+  }
+  .ft__tag { color: var(--c-plenitude); font-family: var(--font-display); font-size: 1.1rem; margin: 0.4rem 0 0.8rem; }
+  .ft__mini { font-size: 0.92rem; opacity: 0.75; }
+  .ft__col { display: flex; flex-direction: column; gap: 0.55rem; }
+  .ft__col h4 {
+    color: #fff; font-family: var(--font-body); font-weight: 700;
+    font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+    margin: 0 0 0.3rem;
+  }
+  .ft__col a { color: var(--c-leveza-300); text-decoration: none; font-size: 0.96rem; }
+  .ft__col a:hover { color: #fff; }
+  .ft__note { font-size: 0.82rem; opacity: 0.7; margin-top: 0.4rem; line-height: 1.5; }
+  .ft__legal {
+    margin-top: 2.5rem; padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.82rem; opacity: 0.65;
+  }
+  .ft__disclaimer { margin-top: 0.5rem; max-width: 60ch; }
+
+  @media (max-width: 860px) {
+    .ft__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .ft__grid { grid-template-columns: 1fr; }
+  }
+</style>

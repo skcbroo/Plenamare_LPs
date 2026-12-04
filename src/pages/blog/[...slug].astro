@@ -1,0 +1,58 @@
+---
+import Base from "../../layouts/Base.astro";
+import WhatsappButton from "../../components/WhatsappButton.astro";
+import { getCollection, render } from "astro:content";
+import { MACROTEMAS } from "../../content.config";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) =>
+  d.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
+---
+
+<Base title={post.data.title} description={post.data.description}>
+  <article class="section">
+    <div class="container post">
+      <a href="/blog" class="post__back">← Blog</a>
+      <span class="post__tema">{MACROTEMAS[post.data.macrotema]}</span>
+      <h1>{post.data.title}</h1>
+      <p class="post__meta">{post.data.author} · {fmt(post.data.date)}</p>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <div class="post__cta">
+        <p class="lead">Ganhou o processo e o dinheiro não chegou?</p>
+        <WhatsappButton label="Falar com a Plenamare" />
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post { max-width: var(--maxw-prose); }
+  .post__back { font-weight: 700; text-decoration: none; color: var(--c-confianca); }
+  .post__tema {
+    display: block; margin-top: 1.4rem; font-size: 0.78rem; font-weight: 800;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-plenitude-700);
+  }
+  .post h1 { margin: 0.4rem 0; }
+  .post__meta { color: var(--text-soft); font-size: 0.92rem; }
+  .prose { margin-top: 2rem; }
+  .prose :global(h2) { font-size: var(--fs-h2); margin-top: 2rem; }
+  .prose :global(blockquote) {
+    border-left: 4px solid var(--c-plenitude);
+    margin: 1.5rem 0; padding: 0.4rem 0 0.4rem 1.3rem;
+    font-family: var(--font-display); font-style: italic; font-size: 1.3rem; color: var(--c-confianca);
+  }
+  .post__cta {
+    margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 1rem; align-items: flex-start;
+  }
+</style>

@@ -1,0 +1,266 @@
+---
+import Base from "../layouts/Base.astro";
+import WhatsappButton from "../components/WhatsappButton.astro";
+
+// Quebra de objeções — direto do brandbook (pág. 58). Vira a FAQ da home.
+const objecoes = [
+  {
+    q: "Isso é golpe?",
+    a: "O golpista pede dinheiro. A Plenamare paga. A gente nunca te cobra nada, tem um só número oficial e você pode confirmar tudo com o seu advogado.",
+  },
+  {
+    q: "Meu advogado não deixa.",
+    a: "Chame o seu advogado para a conversa. A gente manda o contrato para ele ler antes de você assinar.",
+  },
+  {
+    q: "Não vou estar perdendo dinheiro?",
+    a: "Você recebe menos porque recebe hoje. Empréstimo cobra juros e vira dívida; aqui você não deve nada a ninguém.",
+  },
+  {
+    q: "E se eu esperar, não ganho mais?",
+    a: "Pode ser, mas a espera pode levar anos. Quanto vale resolver a sua vida hoje?",
+  },
+  {
+    q: "Assino e o Pix não cai?",
+    a: "Assinou, recebeu: o Pix cai em até 48 horas, e a gente te avisa na hora.",
+  },
+];
+
+// Passo a passo, do contato ao Pix (jornada do cliente, pág. 59–60).
+const passos = [
+  { n: "01", t: "A gente conversa", d: "Você fala com gente de verdade, com nome e rosto, num número oficial. Sem robô e sem pressa." },
+  { n: "02", t: "Mostramos a conta", d: "Explicamos o valor em palavras simples e mandamos o contrato pro seu advogado ler antes." },
+  { n: "03", t: "Você assina", d: "Contrato digital e uma chamada de vídeo de segurança antes do pagamento. Tudo às claras." },
+  { n: "04", t: "Cai o Pix", d: "Em até 48 horas depois da assinatura o dinheiro está na sua conta. E a gente te avisa na hora." },
+];
+---
+
+<Base>
+  <!-- ─── HERO ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <p class="eyebrow">Compra de processos trabalhistas</p>
+      <h1 class="hero__title">
+        Ganhou o processo<br />e o dinheiro<br /><em>não chegou?</em>
+      </h1>
+      <p class="hero__lead lead">
+        A gente compra o seu processo trabalhista e te paga <strong>agora, no Pix</strong>,
+        em até <strong>48 horas</strong> depois da assinatura. Sem cobrar nada.
+        A espera fica com a gente — a vida volta pra você.
+      </p>
+      <div class="hero__cta">
+        <WhatsappButton label="Quero vender meu processo" />
+        <a href="/como-funciona" class="btn btn--ghost">Ver como funciona</a>
+      </div>
+      <p class="hero__trust">
+        <span aria-hidden="true">✓</span> Dinheiro próprio
+        <span aria-hidden="true">✓</span> Nunca cobramos nada
+        <span aria-hidden="true">✓</span> Seu advogado junto
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── FRASE DA MARCA ──────────────────────────────────── -->
+  <section class="claim">
+    <div class="container">
+      <p>“Seu processo pode virar a viagem que você tá adiando.”</p>
+    </div>
+  </section>
+
+  <!-- ─── É GOLPE? (bloco de confiança no topo) ───────────── -->
+  <section class="section safe">
+    <div class="container safe__grid">
+      <div>
+        <p class="eyebrow">A pergunta que todo mundo faz</p>
+        <h2>“Será que é golpe?”</h2>
+        <p class="lead">
+          A gente entende o medo — o golpe do falso advogado existe. Por isso a
+          Plenamare é o contrário dele, do começo ao fim:
+        </p>
+      </div>
+      <ul class="safe__list">
+        <li><strong>O golpista pede dinheiro. A gente paga.</strong> Nunca pedimos Pix, senha ou código.</li>
+        <li><strong>Um só número oficial</strong>, verificado. Qualquer outro não é a gente.</li>
+        <li><strong>Seu advogado junto.</strong> O contrato vai pra ele ler antes de você assinar.</li>
+        <li><strong>Gente de verdade</strong>, com nome, rosto, CNPJ e endereço — dá pra conferir.</li>
+      </ul>
+    </div>
+    <div class="container safe__cta">
+      <a href="/e-seguro" class="btn btn--ghost">Ver por que é seguro</a>
+    </div>
+  </section>
+
+  <!-- ─── COMO FUNCIONA ───────────────────────────────────── -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Do começo ao Pix</p>
+      <h2 class="passos__title">Quatro passos, tudo às claras</h2>
+      <ol class="passos">
+        {passos.map((p) => (
+          <li class="passo">
+            <span class="passo__n">{p.n}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ─── DIFERENCIAIS ────────────────────────────────────── -->
+  <section class="section bene">
+    <div class="container">
+      <div class="bene__grid">
+        <article class="bene__card">
+          <h3>Os mais rápidos</h3>
+          <p>Pix em até 48 horas depois da assinatura. Com dinheiro próprio, não esperamos fundo nem banco pra pagar.</p>
+        </article>
+        <article class="bene__card">
+          <h3>Compramos o que os grandes recusam</h3>
+          <p>Enquanto outras só compram causas a partir de R$ 50 ou R$ 80 mil, a gente atende quem elas deixam de fora.</p>
+        </article>
+        <article class="bene__card">
+          <h3>A dor de cabeça fica com a gente</h3>
+          <p>Processo, advogado, pressão e espera. A gente assume a parte difícil. Você só assina e recebe.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FAQ / OBJEÇÕES ──────────────────────────────────── -->
+  <section class="section">
+    <div class="container faq">
+      <p class="eyebrow">Sem letra miúda</p>
+      <h2>As dúvidas que todo mundo tem</h2>
+      <div class="faq__list">
+        {objecoes.map((o) => (
+          <details class="faq__item">
+            <summary>{o.q}</summary>
+            <p>{o.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA FINAL (manifesto) ───────────────────────────── -->
+  <section class="finale">
+    <div class="container finale__inner">
+      <h2>A espera fica com a gente.<br />A vida volta pra você.</h2>
+      <p class="lead">
+        Você trabalhou anos, ganhou o que era seu e não devia esperar mais.
+        Fala com a gente — com calma, do jeito que você fala.
+      </p>
+      <WhatsappButton label="Falar com a Plenamare" variant="onsereno" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero { padding-block: clamp(3rem, 2rem + 5vw, 6rem) var(--space-section); }
+  .hero__inner { max-width: 54rem; }
+  .hero__title {
+    font-size: var(--fs-hero);
+    font-weight: 600;
+    margin-bottom: 0.5em;
+  }
+  .hero__title em { font-style: italic; color: var(--c-confianca); }
+  .hero__lead { margin-bottom: 2rem; max-width: 40rem; }
+  .hero__lead strong { color: var(--text); }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 1.6rem; }
+  .hero__trust {
+    display: flex; flex-wrap: wrap; gap: 1.2rem;
+    font-weight: 600; font-size: 0.95rem; color: var(--text-soft); margin: 0;
+  }
+  .hero__trust span { color: var(--c-plenitude-700); font-weight: 800; }
+
+  /* CLAIM */
+  .claim {
+    background: var(--grad-marca);
+    color: var(--c-leveza);
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+  }
+  .claim p {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1rem + 2.4vw, 2.6rem);
+    font-style: italic;
+    max-width: 24ch;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  /* É SEGURO */
+  .safe__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+  .safe__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  .safe__list li {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.3rem;
+    box-shadow: var(--shadow-soft);
+  }
+  .safe__list strong { color: var(--text); }
+  .safe__cta { margin-top: 2rem; }
+
+  /* PASSOS */
+  .passos__title { margin-bottom: 2rem; }
+  .passos {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem;
+  }
+  .passo {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 1.6rem 1.4rem;
+    border: 1px solid var(--line);
+  }
+  .passo__n {
+    font-family: var(--font-display);
+    font-size: 2rem; color: var(--c-plenitude-700); font-weight: 600;
+    display: block; margin-bottom: 0.4rem;
+  }
+  .passo h3 { font-size: var(--fs-h3); margin-bottom: 0.3rem; }
+  .passo p { font-size: 0.98rem; color: var(--text-soft); margin: 0; }
+
+  /* BENEFÍCIOS */
+  .bene { background: var(--bg-alt); border-radius: var(--radius-lg); }
+  .bene__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  .bene__card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 1.8rem; border: 1px solid var(--line); box-shadow: var(--shadow-soft);
+  }
+  .bene__card h3 { color: var(--c-confianca); margin-bottom: 0.5rem; }
+  .bene__card p { color: var(--text-soft); margin: 0; }
+
+  /* FAQ */
+  .faq { max-width: 50rem; }
+  .faq__list { margin-top: 1.6rem; display: grid; gap: 0.7rem; }
+  .faq__item {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 0.4rem 1.3rem;
+  }
+  .faq__item summary {
+    cursor: pointer; font-weight: 700; font-size: 1.1rem;
+    padding: 0.9rem 0; list-style: none; color: var(--text);
+  }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item summary::after { content: "+"; float: right; color: var(--c-plenitude-700); font-weight: 800; }
+  .faq__item[open] summary::after { content: "–"; }
+  .faq__item p { padding-bottom: 1rem; color: var(--text-soft); margin: 0; }
+
+  /* FINALE */
+  .finale { background: var(--c-sereno); color: var(--c-leveza); padding-block: var(--space-section); margin-top: var(--space-section); }
+  .finale__inner { max-width: 44rem; text-align: center; margin-inline: auto; }
+  .finale h2 { color: #fff; margin-bottom: 0.6em; }
+  .finale .lead { color: var(--c-leveza-300); margin-bottom: 2rem; margin-inline: auto; }
+
+  @media (max-width: 860px) {
+    .safe__grid { grid-template-columns: 1fr; }
+    .passos { grid-template-columns: 1fr 1fr; }
+    .bene__grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .passos { grid-template-columns: 1fr; }
+  }
+</style>

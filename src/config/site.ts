@@ -1,0 +1,57 @@
+/**
+ * Fonte única de branding e dados institucionais da Plenamare.
+ * (Resolve o problema do nome hardcoded em ~80 arquivos do site antigo:
+ *  aqui é o único lugar que muda.)
+ *
+ * ⚠️ PENDÊNCIAS a confirmar antes de ir ao ar:
+ *  - WhatsApp oficial (UM só número verificado — regra do brandbook)
+ *  - CNPJ, razão social e endereço (página de verificação / anti-golpe)
+ *  - domínio definitivo
+ */
+export const SITE = {
+  brand: "Plenamare",
+  tagline: "Do aperto à vida plena.",
+  // Pitch de elevador do brandbook, encurtado p/ meta description.
+  description:
+    "A Plenamare compra seu processo trabalhista e paga agora, no Pix, em até 48 horas depois da assinatura. Sem cobrar nada. Tudo às claras, do começo ao Pix.",
+
+  domain: "plenamare.com.br", // a confirmar
+
+  // Contato — PLACEHOLDERS, trocar pelos oficiais.
+  whatsapp: {
+    // formato internacional sem símbolos, p/ link wa.me
+    number: "5500000000000",
+    display: "(00) 00000-0000",
+    // Mensagem pré-preenchida na conversa, no tom da marca.
+    greeting:
+      "Oi! Vi o site da Plenamare e quero saber como funciona a venda do meu processo.",
+  },
+  email: "contato@plenamare.com.br", // a confirmar
+
+  // Dados de confiança (página "É seguro?") — PLACEHOLDERS.
+  legal: {
+    razaoSocial: "A DEFINIR",
+    cnpj: "00.000.000/0001-00",
+    endereco: "A definir — endereço físico com fotos do escritório",
+  },
+
+  social: {
+    instagram: "https://instagram.com/", // a confirmar
+    tiktok: "https://tiktok.com/", // a confirmar
+  },
+} as const;
+
+/** Monta o link oficial do WhatsApp com a saudação no tom da marca. */
+export function waLink(msg?: string): string {
+  const text = encodeURIComponent(msg ?? SITE.whatsapp.greeting);
+  return `https://wa.me/${SITE.whatsapp.number}?text=${text}`;
+}
+
+/** Navegação principal do site. */
+export const NAV = [
+  { href: "/como-funciona", label: "Como funciona" },
+  { href: "/e-seguro", label: "É seguro?" },
+  { href: "/para-advogados", label: "Para advogados" },
+  { href: "/quem-somos", label: "Quem somos" },
+  { href: "/blog", label: "Blog" },
+] as const;

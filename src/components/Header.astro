@@ -1,0 +1,102 @@
+---
+import { NAV } from "../config/site";
+import WhatsappButton from "./WhatsappButton.astro";
+const path = Astro.url.pathname;
+---
+
+<header class="hdr">
+  <div class="container hdr__row">
+    <a href="/" class="hdr__brand" aria-label="Plenamare — início">
+      <span class="hdr__mark" aria-hidden="true"></span>
+      Plenamare
+    </a>
+
+    <nav class="hdr__nav" aria-label="Principal">
+      {NAV.map((item) => (
+        <a
+          href={item.href}
+          class="hdr__link"
+          aria-current={path === item.href ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <WhatsappButton label="Vender meu processo" class="hdr__cta" />
+
+    <button class="hdr__burger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .hdr__row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 72px;
+  }
+  .hdr__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  /* Marca-símbolo provisória: vale (acolhida) + sol nascente (recomeço).
+     Troca pelo logotipo oficial quando chegar. */
+  .hdr__mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background:
+      radial-gradient(circle at 50% 78%, var(--c-prosperidade) 0 22%, transparent 23%),
+      var(--grad-marca);
+  }
+  .hdr__nav { display: flex; gap: 1.4rem; margin-inline-start: auto; }
+  .hdr__link {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+    padding: 0.4rem 0;
+    border-bottom: 2px solid transparent;
+  }
+  .hdr__link:hover { color: var(--text); }
+  .hdr__link[aria-current="page"] { color: var(--text); border-color: var(--c-plenitude); }
+
+  .hdr__cta { padding: 0.7rem 1.15rem; font-size: 0.95rem; }
+
+  .hdr__burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .hdr__burger span {
+    width: 24px; height: 2px; background: var(--text); border-radius: 2px;
+  }
+
+  @media (max-width: 860px) {
+    .hdr__nav { display: none; }
+    .hdr__cta { display: none; }
+    .hdr__burger { display: flex; margin-inline-start: auto; }
+  }
+</style>

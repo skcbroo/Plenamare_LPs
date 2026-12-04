@@ -1,0 +1,85 @@
+/* ───────────────────────────────────────────────────────────────
+   Plenamare — Design Tokens
+   Fonte: Manual de Identidade Visual (plenamare-idv.pages.dev)
+   Paleta nomeada pela marca. NUNCA usar azul neon / estética fintech.
+   ─────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Cores da marca (primária / secundária) ───────────────────── */
+  /* Plenitude — verde-mar: esperança e tranquilidade */
+  --c-plenitude: #80cebf;
+  --c-plenitude-700: #61998e;
+
+  /* Confiança — jeans: conexão com o trabalhador brasileiro */
+  --c-confianca: #224870;
+  --c-confianca-400: #326ca0;
+
+  /* Sereno — azul profundo: segurança, base do texto */
+  --c-sereno: #122c34;
+  --c-sereno-400: #245a66;
+
+  /* Prosperidade — amarelo: otimismo, usado como acento (o "Pix caiu") */
+  --c-prosperidade: #efa30a;
+  --c-prosperidade-700: #ba7b09;
+
+  /* Leveza — creme: clareza e respiro (fundo padrão do site) */
+  --c-leveza: #fff9ee;
+  --c-leveza-300: #ccc7c0;
+
+  /* Acolhimento — marrom: lar e família */
+  --c-acolhimento: #5e3023;
+  --c-acolhimento-400: #8e4736;
+
+  /* ── Papéis semânticos ────────────────────────────────────────── */
+  --bg: var(--c-leveza);
+  --bg-alt: #fdf3e1;          /* creme um tom mais quente p/ seções */
+  --surface: #ffffff;
+  --text: var(--c-sereno);
+  --text-soft: #40575e;       /* sereno dessaturado p/ parágrafos */
+  --text-invert: var(--c-leveza);
+  --accent: var(--c-prosperidade);
+  --accent-ink: var(--c-acolhimento);
+  --line: rgba(18, 44, 52, 0.12);
+
+  /* Gradiente digital sugerido pelo manual: Sereno → Confiança → Plenitude → Leveza */
+  --grad-marca: linear-gradient(
+    160deg,
+    var(--c-sereno) 0%,
+    var(--c-confianca) 42%,
+    var(--c-plenitude-700) 78%,
+    var(--c-plenitude) 100%
+  );
+
+  /* ── Tipografia ───────────────────────────────────────────────── */
+  /* Display: manual pede Iowan Old Style (serifa leve e curva, licenciada).
+     Placeholder web fiel ao brief: Fraunces (old-style, suave, humana).
+     Corpo: manual pede ZT Nature (sans humanista, licenciada).
+     Placeholder: Figtree (sans amigável e legível). TROCAR quando a marca
+     entregar os arquivos de fonte licenciados. */
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-body: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Escala tipográfica fluida (clamp = responsivo sem breakpoints) */
+  --fs-hero: clamp(2.6rem, 1.6rem + 4.6vw, 5rem);
+  --fs-h1: clamp(2rem, 1.4rem + 2.8vw, 3.4rem);
+  --fs-h2: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem);
+  --fs-h3: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
+  --fs-lead: clamp(1.1rem, 1rem + 0.6vw, 1.45rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9rem;
+
+  /* ── Forma e espaço (geométrico + cantos arredondados = humanidade) ── */
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --space-section: clamp(3.5rem, 2rem + 6vw, 7rem);
+  --maxw: 1120px;
+  --maxw-prose: 46rem;
+
+  --shadow-soft: 0 2px 10px rgba(18, 44, 52, 0.06);
+  --shadow-card: 0 14px 40px -18px rgba(18, 44, 52, 0.28);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
