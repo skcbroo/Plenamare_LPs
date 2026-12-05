@@ -4,90 +4,61 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="ft">
-  <div class="container ft__grid">
-    <div class="ft__brand">
-      <span class="ft__name">Plenamare</span>
-      <p class="ft__tag">{SITE.tagline}</p>
-      <p class="ft__mini">
-        A gente fica com a espera. A vida volta pra você.
-      </p>
+  <div class="wrap">
+    <div class="ft__grid">
+      <div>
+        <img class="ft__logo" src="/logo-claro.svg" alt="Plenamare" width="180" height="40" />
+        <p class="ft__tag">{SITE.tagline}</p>
+        <p class="ft__note">A gente fica com a espera. A vida volta pra você.</p>
+      </div>
+
+      <nav class="ft__col" aria-label="Navegação do rodapé">
+        <h4>Navegue</h4>
+        {NAV.map((i) => <a href={i.href}>{i.label}</a>)}
+      </nav>
+
+      <div class="ft__col">
+        <h4>Fale com a gente</h4>
+        <a href={waLink()} target="_blank" rel="noopener">WhatsApp {SITE.whatsapp.display}</a>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <p class="ft__note">
+          A Plenamare tem <strong>um só número</strong> oficial e
+          <strong>nunca pede dinheiro, senha ou código</strong>.
+        </p>
+      </div>
+
+      <div class="ft__col">
+        <h4>A empresa</h4>
+        <p class="ft__note ft__addr">{SITE.legal.endereco}</p>
+        <p class="ft__note">CNPJ {SITE.legal.cnpj}</p>
+        <a href="/#seguro">É seguro?</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos">Termos de uso</a>
+      </div>
     </div>
 
-    <nav class="ft__col" aria-label="Navegação do rodapé">
-      <h4>Navegue</h4>
-      {NAV.map((i) => <a href={i.href}>{i.label}</a>)}
-    </nav>
-
-    <div class="ft__col">
-      <h4>Fale com a gente</h4>
-      <a href={waLink()} target="_blank" rel="noopener">WhatsApp oficial</a>
-      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-      <p class="ft__note">
-        A Plenamare tem <strong>um só número</strong> oficial e
-        <strong>nunca pede dinheiro, senha ou código</strong>.
-      </p>
-    </div>
-
-    <div class="ft__col">
-      <h4>A empresa</h4>
-      <a href="/e-seguro">É seguro?</a>
-      <a href="/quem-somos">Quem somos</a>
-      <a href="/privacidade">Privacidade</a>
-      <a href="/termos">Termos de uso</a>
-    </div>
-  </div>
-
-  <div class="container ft__legal">
-    <p>
-      © {year} Plenamare · {SITE.legal.razaoSocial} · CNPJ {SITE.legal.cnpj}
-    </p>
-    <p class="ft__disclaimer">
-      A Plenamare não é escritório de advocacia e não incentiva ninguém a entrar
-      com processo. Compramos processos trabalhistas já ganhos e pagamos no Pix.
+    <p class="ft__legal">
+      © {year} Plenamare · CNPJ {SITE.legal.cnpj} · A Plenamare não é escritório de
+      advocacia. Compramos processos trabalhistas já ganhos e pagamos no Pix.
     </p>
   </div>
 </footer>
 
 <style>
-  .ft {
-    background: var(--c-sereno);
-    color: var(--c-leveza-300);
-    padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.5rem) 2rem;
-    margin-top: var(--space-section);
-  }
-  .ft__grid {
-    display: grid;
-    grid-template-columns: 1.6fr 1fr 1.2fr 1fr;
-    gap: 2.5rem 2rem;
-  }
-  .ft__name {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    color: #fff;
-    font-weight: 600;
-  }
-  .ft__tag { color: var(--c-plenitude); font-family: var(--font-display); font-size: 1.1rem; margin: 0.4rem 0 0.8rem; }
-  .ft__mini { font-size: 0.92rem; opacity: 0.75; }
-  .ft__col { display: flex; flex-direction: column; gap: 0.55rem; }
-  .ft__col h4 {
-    color: #fff; font-family: var(--font-body); font-weight: 700;
-    font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
-    margin: 0 0 0.3rem;
-  }
-  .ft__col a { color: var(--c-leveza-300); text-decoration: none; font-size: 0.96rem; }
+  .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: clamp(1.1rem, 0.5rem + 2.5vw, 2.2rem); }
+  .ft { background: #0d2228; color: #9fb3b4; padding-block: clamp(2.5rem, 1.5rem + 3vw, 4rem) 2rem; }
+  .ft__grid { display: grid; grid-template-columns: 1.5fr 0.9fr 1.15fr 1.25fr; gap: 2.5rem 2rem; }
+  .ft__logo { height: 36px; width: auto; display: block; margin-bottom: 0.8rem; }
+  .ft__tag { color: var(--plenitude); font-family: var(--font-d); font-style: italic; font-size: 1.1rem; margin: 0 0 0.5rem; }
+  .ft__col { display: flex; flex-direction: column; gap: 0.5rem; }
+  .ft h4 { color: #fff; font-family: var(--font-b); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.6rem; }
+  .ft__col a { color: #9fb3b4; text-decoration: none; font-size: 0.95rem; }
   .ft__col a:hover { color: #fff; }
-  .ft__note { font-size: 0.82rem; opacity: 0.7; margin-top: 0.4rem; line-height: 1.5; }
-  .ft__legal {
-    margin-top: 2.5rem; padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 0.82rem; opacity: 0.65;
-  }
-  .ft__disclaimer { margin-top: 0.5rem; max-width: 60ch; }
+  .ft__note { font-size: 0.82rem; opacity: 0.75; margin: 0; line-height: 1.5; }
+  .ft__addr { margin-bottom: 0.2rem; }
+  .ft__note strong { color: #cfe7e0; }
+  .ft__legal { margin-top: 2.5rem; padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.8rem; opacity: 0.6; max-width: 70ch; }
 
-  @media (max-width: 860px) {
-    .ft__grid { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 520px) {
-    .ft__grid { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 860px) { .ft__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .ft__grid { grid-template-columns: 1fr; } }
 </style>

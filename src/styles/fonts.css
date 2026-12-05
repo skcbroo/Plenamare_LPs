@@ -1,0 +1,66 @@
+/* ───────────────────────────────────────────────────────────────
+   Plenamare — Fontes licenciadas (self-hosted, woff2)
+   Principal/Display: Iowan Old Style (Bitstream) — serifa humana
+   Secundária/Corpo:  ZT Nature (variable) — sans humanista
+   Arquivos em /public/fonts. font-display: swap evita texto invisível.
+   ─────────────────────────────────────────────────────────────── */
+
+/* ── Iowan Old Style (display) ────────────────────────────────── */
+@font-face {
+  font-family: "Iowan Old Style";
+  src: url("/fonts/iowan-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Iowan Old Style";
+  src: url("/fonts/iowan-400i.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Iowan Old Style";
+  src: url("/fonts/iowan-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Iowan Old Style";
+  src: url("/fonts/iowan-700i.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Iowan Old Style";
+  src: url("/fonts/iowan-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Iowan Old Style";
+  src: url("/fonts/iowan-900i.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ── ZT Nature (corpo) — variable font, eixo de peso 100–900 ───── */
+@font-face {
+  font-family: "ZT Nature";
+  src: url("/fonts/zt-nature-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ZT Nature";
+  src: url("/fonts/zt-nature-var-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}

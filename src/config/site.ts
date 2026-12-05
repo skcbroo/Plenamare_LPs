@@ -17,22 +17,22 @@ export const SITE = {
 
   domain: "plenamare.com.br", // a confirmar
 
-  // Contato — PLACEHOLDERS, trocar pelos oficiais.
+  // Contato — número oficial (mesmo da Nexos).
   whatsapp: {
     // formato internacional sem símbolos, p/ link wa.me
-    number: "5500000000000",
-    display: "(00) 00000-0000",
+    number: "5561991867231",
+    display: "(61) 99186-7231",
     // Mensagem pré-preenchida na conversa, no tom da marca.
     greeting:
       "Oi! Vi o site da Plenamare e quero saber como funciona a venda do meu processo.",
   },
   email: "contato@plenamare.com.br", // a confirmar
 
-  // Dados de confiança (página "É seguro?") — PLACEHOLDERS.
+  // Dados de confiança (página "É seguro?").
   legal: {
-    razaoSocial: "A DEFINIR",
-    cnpj: "00.000.000/0001-00",
-    endereco: "A definir — endereço físico com fotos do escritório",
+    razaoSocial: "A DEFINIR", // razão social a confirmar
+    cnpj: "64.534.322/0001-01",
+    endereco: "Q SHN Quadra 1, Lote A — Asa Norte, Edifício Le Quartier, Brasília/DF",
   },
 
   social: {
@@ -47,11 +47,11 @@ export function waLink(msg?: string): string {
   return `https://wa.me/${SITE.whatsapp.number}?text=${text}`;
 }
 
-/** Navegação principal do site. */
+/** Navegação principal — LP de página única, âncoras root-relativas
+ *  (o "/" na frente faz o link funcionar também a partir de /privacidade e /termos). */
 export const NAV = [
-  { href: "/como-funciona", label: "Como funciona" },
-  { href: "/e-seguro", label: "É seguro?" },
-  { href: "/para-advogados", label: "Para advogados" },
-  { href: "/quem-somos", label: "Quem somos" },
-  { href: "/blog", label: "Blog" },
+  { href: "/#como-funciona", label: "Como funciona" },
+  { href: "/#seguro", label: "É seguro?" },
+  { href: "/#advogados", label: "Para advogados" },
+  { href: "/#duvidas", label: "Dúvidas" },
 ] as const;

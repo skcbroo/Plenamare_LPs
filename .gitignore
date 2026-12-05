@@ -14,3 +14,9 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+
+# material de marca (pesado — fica fora do repo, fonte de verdade no Drive/entrega da marca)
+IDENTIDADE VISUAL/
+
+# fotos de stock de pessoas (descartadas — não usar no site; ficam só no disco)
+public/fotos/

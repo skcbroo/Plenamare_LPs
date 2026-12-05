@@ -1,6 +1,5 @@
-/* Plenamare — estilos base. Importa tokens + fontes placeholder. */
-@import "@fontsource-variable/fraunces";
-@import "@fontsource-variable/figtree";
+/* Plenamare — estilos base. Importa fontes licenciadas + tokens. */
+@import "./fonts.css";
 @import "./tokens.css";
 
 *,
@@ -11,6 +10,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* compensa o header fixo (72px) quando se navega pelas âncoras */
+  scroll-padding-top: 84px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -23,6 +24,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip; /* trava rolagem lateral acidental (preserva o header sticky) */
 }
 
 h1, h2, h3, h4 {
