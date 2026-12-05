@@ -8,7 +8,7 @@ const objecoes = [
   { q: "Meu advogado não deixa.", a: "Chame o seu advogado para a conversa. A gente manda o contrato para ele ler antes de você assinar." },
   { q: "Não vou estar perdendo dinheiro?", a: "Você recebe menos porque recebe hoje. Empréstimo cobra juros e vira dívida; aqui você não deve nada a ninguém." },
   { q: "E se eu esperar, não ganho mais?", a: "Pode ser, mas a espera pode levar anos. Quanto vale resolver a sua vida hoje?" },
-  { q: "Assino e o Pix não cai?", a: "Assinou, recebeu: o Pix cai em até 48 horas, e a gente te avisa na hora." },
+  { q: "Assino e o Pix não cai?", a: "Assinou, recebeu: o pagamento é no Pix, com segurança, e a gente te avisa assim que cair na sua conta." },
 ];
 
 // Jornada do cliente, brandbook pág. 59–60.
@@ -16,17 +16,17 @@ const passos = [
   { n: "01", t: "A gente conversa", d: "Você fala com gente de verdade, com nome e rosto, num número oficial. Sem robô e sem pressa." },
   { n: "02", t: "Mostramos a conta", d: "Explicamos o valor em palavras simples e mandamos o contrato pro seu advogado ler antes." },
   { n: "03", t: "Você assina", d: "Contrato digital e uma chamada de vídeo de segurança antes do pagamento. Tudo às claras." },
-  { n: "04", t: "Cai o Pix", d: "Em até 48 horas depois da assinatura o dinheiro está na sua conta. E a gente te avisa na hora.", pix: true },
+  { n: "04", t: "Cai o Pix", d: "Depois da assinatura, o dinheiro entra na sua conta pelo Pix, com segurança. E a gente te avisa assim que cair.", pix: true },
 ];
 
 const bene = [
-  { t: "Os mais rápidos", d: "Pix em até 48 horas depois da assinatura. Com dinheiro próprio, não esperamos fundo nem banco pra pagar." },
+  { t: "Segurança e agilidade", d: "A gente paga no Pix com dinheiro próprio — sem depender de fundo nem de banco. Menos etapas, menos espera, mais segurança do começo ao fim." },
   { t: "Tudo às claras, do começo ao Pix", d: "Você acompanha cada etapa por um link só seu. O contrato vai pro seu advogado antes, e tem chamada de vídeo de segurança antes do pagamento." },
   { t: "A dor de cabeça fica com a gente", d: "Processo, advogado, pressão e espera. A gente assume a parte difícil. Você só assina e recebe." },
 ];
 
 const advogados = [
-  { t: "Seu cliente recebe rápido", d: "Pix em até 48 horas depois da assinatura. A saída que ele te cobra toda semana." },
+  { t: "Seu cliente recebe com agilidade", d: "Pagamento no Pix com segurança, sem depender de fundo. A saída que ele te cobra toda semana." },
   { t: "Você continua sendo quem resolve", d: "A gente não passa por cima de você. O contrato vai pra você ler antes, e você acompanha cada passo." },
   { t: "Parceria com regras claras", d: "Nada de concorrência pelo seu cliente. Tratamos o advogado como parceiro, por escrito." },
   { t: "A gente dá conta do difícil", d: "Pressão, prazo, andamento. A Plenamare assume. Você segue sendo a referência dele." },
@@ -75,11 +75,11 @@ const THEME_PRESETS = [
   <section class="hero" id="topo">
     <div class="wrap hero__grid">
       <div class="rise">
-        <span class="hero__kicker"><b>Pix em 48h</b> Compra de processos trabalhistas</span>
+        <span class="hero__kicker"><b>Seguro e ágil</b> Compra de processos trabalhistas</span>
         <h1>Você ganhou.<br />Agora o dinheiro<br /><em>chega.</em></h1>
         <p class="hero__lead lead">
-          A gente compra o seu processo trabalhista e te paga <b>agora, no Pix</b>, em até
-          <b>48 horas</b> depois da assinatura. Sem cobrar nada. A espera fica com a gente — a
+          A gente compra o seu processo trabalhista e te paga <b>no Pix</b>, com
+          <b>segurança e agilidade</b>. Sem cobrar nada. A espera fica com a gente — a
           vida volta pra você.
         </p>
         <div class="hero__cta">
@@ -103,7 +103,7 @@ const THEME_PRESETS = [
           <p class="sea__quote">A espera fica com a gente.<br />A vida volta pra você.</p>
           <div class="pix">
             <div class="pix__ic">R$</div>
-            <div class="pix__t"><b>Pix recebido</b>Assinou hoje · caiu na conta</div>
+            <div class="pix__t"><b>Pix recebido</b>direto na sua conta, com segurança</div>
           </div>
         </div>
       </div>
@@ -199,10 +199,10 @@ const THEME_PRESETS = [
   <section class="sec sec--cream2" id="advogados">
     <div class="wrap">
       <p class="eyebrow">Para advogados trabalhistas</p>
-      <h2 class="h-sec">Seu cliente recebe rápido.<br />Você segue sendo quem resolve.</h2>
+      <h2 class="h-sec">Seu cliente recebe com agilidade.<br />Você segue sendo quem resolve.</h2>
       <p class="lead adv__lead">
         Seus clientes ligam toda semana perguntando quando o dinheiro sai — e seus honorários
-        também só saem no fim. A Plenamare dá uma saída rápida e segura pra eles, tratando você
+        também só saem no fim. A Plenamare dá uma saída segura e ágil pra eles, tratando você
         como parceiro do começo ao fim.
       </p>
       <div class="adv__grid">
