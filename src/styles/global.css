@@ -40,7 +40,7 @@ h1, h2, h3, h4 {
 p { margin: 0 0 1em; max-width: var(--maxw-prose); }
 p:last-child { margin-bottom: 0; }
 
-a { color: var(--c-confianca); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a { color: var(--accent-bright); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 img { max-width: 100%; height: auto; display: block; }
 

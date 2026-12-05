@@ -31,15 +31,17 @@
   --c-acolhimento-400: #8e4736;
 
   /* ── Papéis semânticos ────────────────────────────────────────── */
-  --bg: var(--c-leveza);
-  --bg-alt: #fdf3e1;          /* creme um tom mais quente p/ seções */
-  --surface: #ffffff;
-  --text: var(--c-sereno);
-  --text-soft: #40575e;       /* sereno dessaturado p/ parágrafos */
-  --text-invert: var(--c-leveza);
+  /* SITE FIXO EM "SERENO 2" (fundo escuro teal). O corpo é escuro; os
+     cartões são um teal elevado; texto em creme Leveza. */
+  --bg: #1b3b45;              /* fundo do site (Sereno 2) */
+  --bg-alt: #163139;         /* faixa alternada um tom mais fundo */
+  --surface: #264a53;        /* cartões elevados sobre o teal */
+  --text: var(--c-leveza);   /* texto principal (creme) */
+  --text-soft: #b4c9c8;      /* parágrafos/labels (creme dessaturado) */
+  --text-invert: var(--c-sereno);
   --accent: var(--c-prosperidade);
   --accent-ink: var(--c-acolhimento);
-  --line: rgba(18, 44, 52, 0.12);
+  --line: rgba(255, 255, 255, 0.14);
 
   /* Gradiente digital sugerido pelo manual: Sereno → Confiança → Plenitude → Leveza */
   --grad-marca: linear-gradient(
@@ -87,9 +89,9 @@
    (foi o que o seletor de temas do protótipo fazia ao vivo).
    ─────────────────────────────────────────────────────────────── */
 :root {
-  --leveza: var(--c-leveza);
-  --leveza-2: #fdf3e1;
-  --leveza-3: #f3ead7;
+  --leveza: var(--c-leveza);   /* creme — usado como TINTA clara sobre faixas escuras */
+  --leveza-2: #163139;         /* faixa/cartão escuro alternado (era creme) */
+  --leveza-3: #cfe0df;         /* tinta clara suave sobre faixas escuras */
   --sereno: var(--c-sereno);
   --sereno-2: #1b3b45;
   --plenitude: var(--c-plenitude);
@@ -108,13 +110,13 @@
   --sh: 0 2px 14px rgba(18, 44, 52, 0.06);
   --sh-card: 0 24px 60px -28px rgba(18, 44, 52, 0.40);
 
-  /* ── TEMA (Praia — padrão) ─────────────────────────────────── */
-  --accent: #4f9183;         /* acento claro: eyebrows, números, checks */
-  --accent-bright: #80cebf;  /* acento sobre fundo escuro */
-  --cta-bg: #224870;         /* botão principal */
+  /* ── TEMA (Sereno 2 — FIXO) ────────────────────────────────── */
+  --accent: #61998e;         /* acento oficial (Plenitude 700): eyebrows, números, checks */
+  --accent-bright: #80cebf;  /* acento mais claro p/ máximo contraste no escuro */
+  --cta-bg: #224870;         /* botão principal (Confiança) */
   --cta-ink: #ffffff;
-  --dark: #122c34;           /* faixas escuras: frase, passo 04, finale */
-  --sea-a: #122c34;          /* gradiente do painel do mar */
+  --dark: #122c34;           /* faixas MAIS escuras (afundam abaixo do fundo #1b3b45) */
+  --sea-a: #1b3b45;          /* gradiente do painel do mar */
   --sea-b: #224870;
-  --sea-c: #4f9183;
+  --sea-c: #61998e;
 }

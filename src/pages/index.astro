@@ -35,42 +35,9 @@ const advogados = [
 const waVender = waLink("Oi! Vi o site da Plenamare e quero vender meu processo.");
 const waConversar = waLink("Oi! Vi o site da Plenamare e quero conversar.");
 const waAdvogado = waLink("Oi! Sou advogado(a) e quero entender a parceria da Plenamare.");
-
-// ⚠️ SELETOR DE TEMA (modo teste p/ o time escolher as cores) — remover
-// quando a cor for decidida. Cada preset repinta o site inteiro via tokens.
-const THEME_PRESETS = [
-  { name: "Praia (padrão)", bg: "#fff9ee", logo: "/logo.svg", logoHex: "#122c34", dark: false, restore: true,
-    theme: { accent: "#4f9183", bright: "#80cebf", cta: "#224870", ctaInk: "#fff", dark: "#122c34", sea: ["#122c34", "#224870", "#4f9183"] } },
-  { name: "Jeans", bg: "#fdf3e1", logo: "/logo-confianca.svg", logoHex: "#224870", dark: false, restore: false,
-    theme: { accent: "#224870", bright: "#80cebf", cta: "#122c34", ctaInk: "#fff", dark: "#224870", sea: ["#122c34", "#224870", "#326ca0"] } },
-  { name: "Menta", bg: "#80cebf", logo: "/logo.svg", logoHex: "#122c34", dark: false, restore: false,
-    theme: { accent: "#4f9183", bright: "#80cebf", cta: "#4f9183", ctaInk: "#fff", dark: "#122c34", sea: ["#122c34", "#4f9183", "#80cebf"] } },
-  { name: "Sereno", bg: "#122c34", logo: "/logo-claro.svg", logoHex: "#fff9ee", dark: true, restore: false,
-    theme: { accent: "#4f9183", bright: "#80cebf", cta: "#80cebf", ctaInk: "#122c34", dark: "#122c34", sea: ["#1b3b45", "#224870", "#4f9183"] } },
-  { name: "Confiança", bg: "#224870", logo: "/logo-claro.svg", logoHex: "#fff9ee", dark: true, restore: false,
-    theme: { accent: "#4f9183", bright: "#80cebf", cta: "#80cebf", ctaInk: "#122c34", dark: "#224870", sea: ["#122c34", "#224870", "#4f9183"] } },
-  { name: "Acolhimento", bg: "#5e3023", logo: "/logo-claro.svg", logoHex: "#fff9ee", dark: true, restore: false,
-    theme: { accent: "#5e3023", bright: "#80cebf", cta: "#5e3023", ctaInk: "#fff", dark: "#5e3023", sea: ["#122c34", "#5e3023", "#8e4736"] } },
-  { name: "Sereno 2", bg: "#1b3b45", logo: "/logo-plenitude.svg", logoHex: "#80cebf", dark: true, restore: false,
-    theme: { accent: "#4f9183", bright: "#80cebf", cta: "#224870", ctaInk: "#fff", dark: "#1b3b45", sea: ["#1b3b45", "#245a66", "#4f9183"] } },
-  { name: "Verde-fundo", bg: "#4f9183", logo: "/logo-claro.svg", logoHex: "#fff9ee", dark: true, restore: false,
-    theme: { accent: "#4f9183", bright: "#80cebf", cta: "#224870", ctaInk: "#fff", dark: "#122c34", sea: ["#122c34", "#4f9183", "#80cebf"] } },
-];
 ---
 
 <Base>
-  <!-- ⚠️ SELETOR DE TEMA (teste — p/ o time escolher a cor; remover depois) -->
-  <div class="themebox" aria-label="Seletor de tema (teste)">
-    <div class="themebox__panel" id="themePanel" hidden>
-      <b>Tema do site (teste)</b>
-      <div class="themebox__row" id="themeSwatches"></div>
-      <small id="themeLabel"></small>
-    </div>
-    <button class="themebox__fab" id="themeToggle" type="button" aria-expanded="false" aria-controls="themePanel">
-      Tema do site
-    </button>
-  </div>
-
   <!-- ─── HERO ─── -->
   <section class="hero" id="topo">
     <div class="wrap hero__grid">
@@ -266,15 +233,15 @@ const THEME_PRESETS = [
   .btn:hover { transform: translateY(-2px); }
   .btn--pix { background: var(--cta-bg); color: var(--cta-ink); box-shadow: 0 14px 30px -14px rgba(18, 44, 52, 0.45); }
   .btn--pix:hover { filter: brightness(1.08); }
-  .btn--ghost { background: transparent; color: var(--confianca); border-color: var(--line); }
-  .btn--ghost:hover { border-color: var(--confianca); background: rgba(34, 72, 112, 0.05); }
+  .btn--ghost { background: transparent; color: var(--text); border-color: var(--line); }
+  .btn--ghost:hover { border-color: var(--accent-bright); background: rgba(255, 255, 255, 0.06); }
   .btn--mint { background: var(--plenitude); color: var(--sereno); }
   .btn--mint:hover { background: #fff; }
 
   /* HERO */
   .hero { position: relative; overflow: hidden; padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3rem, 2rem + 5vw, 6rem); }
   .hero__grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: clamp(2rem, 1rem + 4vw, 4rem); align-items: center; }
-  .hero__kicker { display: inline-flex; align-items: center; gap: 0.5rem; background: #fff; border: 1px solid var(--line); border-radius: var(--pill); padding: 0.4rem 0.9rem 0.4rem 0.55rem; font-size: 0.82rem; font-weight: 600; color: var(--text-soft); box-shadow: var(--sh); margin-bottom: 1.4rem; }
+  .hero__kicker { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--pill); padding: 0.4rem 0.9rem 0.4rem 0.55rem; font-size: 0.82rem; font-weight: 600; color: var(--text-soft); box-shadow: var(--sh); margin-bottom: 1.4rem; }
   .hero__kicker b { background: var(--plenitude); color: var(--sereno); border-radius: var(--pill); padding: 0.18rem 0.6rem; font-size: 0.74rem; white-space: nowrap; flex: none; }
   .hero h1 { font-size: clamp(1.95rem, 1.2rem + 3.9vw, 4.5rem); font-weight: 900; line-height: 1.14; overflow-wrap: break-word; }
   .hero h1 em { font-style: italic; font-weight: 700; color: var(--accent); }
@@ -295,7 +262,7 @@ const THEME_PRESETS = [
   .sea > * { position: relative; z-index: 2; }
   .sea__mark { width: 29%; margin-top: 0.3rem; filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.25)); }
   .sea__quote { font-family: var(--font-d); font-style: italic; color: #fff; font-size: clamp(1.25rem, 0.9rem + 1.1vw, 1.7rem); line-height: 1.25; max-width: 15ch; }
-  .pix { background: #fff; border-radius: 16px; padding: 0.8rem 1rem; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55); display: flex; align-items: center; gap: 0.7rem; width: 100%; max-width: 270px; text-align: left; }
+  .pix { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 0.8rem 1rem; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55); display: flex; align-items: center; gap: 0.7rem; width: 100%; max-width: 270px; text-align: left; }
   .pix__ic { width: 42px; height: 42px; border-radius: 12px; background: var(--plenitude); color: var(--sereno); display: grid; place-items: center; font-weight: 900; font-family: var(--font-d); font-size: 1.05rem; flex: none; }
   .pix__t { font-size: 0.76rem; color: var(--text-soft); line-height: 1.35; }
   .pix__t b { display: block; color: var(--text); font-size: 0.95rem; font-weight: 800; }
@@ -311,10 +278,10 @@ const THEME_PRESETS = [
   .safe h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem); }
   .safe__lead { margin-top: 1rem; }
   .safe__list { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: 0.8rem; }
-  .safe__list li { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 0.95rem 1.15rem; box-shadow: var(--sh); display: flex; gap: 0.75rem; align-items: flex-start; font-size: 0.98rem; }
+  .safe__list li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.95rem 1.15rem; box-shadow: var(--sh); display: flex; gap: 0.75rem; align-items: flex-start; font-size: 0.98rem; }
   .safe__list li b { color: var(--text); }
   .safe__list .ck { color: var(--accent); font-weight: 900; flex: none; margin-top: 0.1rem; }
-  .verif { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.6rem; box-shadow: var(--sh-card); }
+  .verif { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.6rem; box-shadow: var(--sh-card); }
   .verif__top { display: flex; align-items: center; gap: 0.8rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
   .verif__avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; }
   .verif__name { font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 0.4rem; }
@@ -322,12 +289,12 @@ const THEME_PRESETS = [
   .verif__sub { font-size: 0.82rem; color: var(--text-soft); }
   .verif__bubble { background: var(--leveza-2); border-radius: 14px; border-top-left-radius: 4px; padding: 0.8rem 1rem; margin-top: 1rem; font-size: 0.95rem; color: var(--text); }
   .verif__row { display: flex; gap: 0.6rem; margin-top: 1rem; flex-wrap: wrap; }
-  .chip { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--leveza); border: 1px solid var(--line); border-radius: var(--pill); padding: 0.35rem 0.8rem; font-size: 0.8rem; font-weight: 700; color: var(--text-soft); }
+  .chip { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--pill); padding: 0.35rem 0.8rem; font-size: 0.8rem; font-weight: 700; color: var(--text-soft); }
   .chip i { color: var(--accent); font-style: normal; }
 
   /* PASSOS */
   .steps { list-style: none; padding: 0; margin: 2.4rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
-  .step { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 1.7rem 1.4rem; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1.7rem 1.4rem; }
   .step__n { font-family: var(--font-d); font-weight: 900; font-size: 2.1rem; color: var(--accent); line-height: 1; display: block; margin-bottom: 0.7rem; }
   .step h3 { font-size: 1.2rem; margin-bottom: 0.35rem; }
   .step p { font-size: 0.96rem; color: var(--text-soft); margin: 0; }
@@ -346,22 +313,22 @@ const THEME_PRESETS = [
 
   /* DIFERENCIAIS */
   .bene__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; margin-top: 2.2rem; }
-  .bene__card { background: var(--leveza); border: 1px solid var(--line); border-radius: var(--r); padding: 1.9rem; box-shadow: var(--sh); }
-  .bene__card h3 { color: var(--confianca); font-size: 1.25rem; margin-bottom: 0.5rem; }
+  .bene__card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1.9rem; box-shadow: var(--sh); }
+  .bene__card h3 { color: var(--text); font-size: 1.25rem; margin-bottom: 0.5rem; }
   .bene__card p { color: var(--text-soft); font-size: 0.98rem; margin: 0; }
 
   /* ADVOGADOS */
   .adv__lead { margin-top: 1rem; max-width: 44rem; }
   .adv__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; margin-top: 2.2rem; }
-  .adv__card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 1.5rem 1.6rem; box-shadow: var(--sh); }
-  .adv__card h3 { color: var(--confianca); font-size: 1.18rem; margin-bottom: 0.35rem; }
+  .adv__card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1.5rem 1.6rem; box-shadow: var(--sh); }
+  .adv__card h3 { color: var(--text); font-size: 1.18rem; margin-bottom: 0.35rem; }
   .adv__card p { color: var(--text-soft); font-size: 0.96rem; margin: 0; }
   .adv__cta { margin-top: 2.2rem; }
 
   /* FAQ */
   .faq { max-width: 52rem; }
   .faq__list { margin-top: 1.6rem; display: grid; gap: 0.7rem; }
-  .faq__item { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 0.3rem 1.3rem; }
+  .faq__item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.3rem 1.3rem; }
   .faq__item summary { cursor: pointer; font-weight: 800; font-size: 1.08rem; padding: 1rem 0; list-style: none; color: var(--text); display: flex; justify-content: space-between; gap: 1rem; }
   .faq__item summary::-webkit-details-marker { display: none; }
   .faq__item summary::after { content: "+"; color: var(--accent); font-weight: 900; font-size: 1.3rem; line-height: 1; }
@@ -390,18 +357,6 @@ const THEME_PRESETS = [
     @keyframes rise { to { opacity: 1; transform: none; } }
   }
 
-  /* SELETOR DE TEMA (teste) — botão flutuante que mostra/esconde o painel */
-  .themebox { position: fixed; bottom: 14px; right: 14px; z-index: 200; display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem; }
-  .themebox__fab { font-family: var(--font-b); font-weight: 700; font-size: 0.8rem; background: var(--sereno); color: #fff; border: none; border-radius: var(--pill); padding: 0.62rem 1.05rem; cursor: pointer; box-shadow: var(--sh-card); }
-  .themebox__fab:hover { filter: brightness(1.12); }
-  .themebox__panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--sh-card); padding: 0.9rem 1rem; width: 252px; max-width: 78vw; }
-  .themebox__panel[hidden] { display: none; }
-  .themebox__panel b { display: block; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-soft); margin: 0 0 0.7rem; font-weight: 700; }
-  .themebox__row { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-  .themebox__row button { width: 40px; height: 40px; border-radius: 11px; border: 1px solid rgba(0, 0, 0, 0.12); cursor: pointer; padding: 0; display: grid; place-items: center; transition: transform 0.12s; }
-  .themebox__row button span { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14); }
-  .themebox__row button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--sereno); transform: scale(1.1); }
-  .themebox small { display: block; margin-top: 0.7rem; font-size: 0.72rem; color: var(--text-soft); line-height: 1.3; }
 </style>
 
 <script>
@@ -457,70 +412,4 @@ const THEME_PRESETS = [
       { base: 0.7, amp: 20, len: 160, spd: 0.5, ph: 3, fill: "rgba(255,255,255,.07)" },
       { base: 0.85, amp: 26, len: 200, spd: 0.4, ph: 6, fill: "rgba(18,44,52,.25)" },
     ]);
-</script>
-
-<!-- ⚠️ SELETOR DE TEMA (teste — p/ o time escolher; remover quando decidir a cor) -->
-<script define:vars={{ THEME_PRESETS }}>
-  (function () {
-    var row = document.getElementById("themeSwatches");
-    var label = document.getElementById("themeLabel");
-    var hdr = document.querySelector(".hdr");
-    var logo = document.getElementById("hdrLogo");
-    var cta = document.getElementById("hdrCta");
-    if (!row || !hdr || !logo) return;
-    function apply(p) {
-      hdr.style.background = p.restore ? "" : p.bg;
-      hdr.dataset.bg = p.dark ? "dark" : "light";
-      logo.src = p.logo;
-      if (cta) {
-        cta.classList.toggle("btn--mint", !!p.dark);
-        cta.classList.toggle("btn--pix", !p.dark);
-      }
-      var r = document.documentElement.style, t = p.theme;
-      r.setProperty("--accent", t.accent);
-      r.setProperty("--accent-bright", t.bright);
-      r.setProperty("--cta-bg", t.cta);
-      r.setProperty("--cta-ink", t.ctaInk);
-      r.setProperty("--dark", t.dark);
-      r.setProperty("--sea-a", t.sea[0]);
-      r.setProperty("--sea-b", t.sea[1]);
-      r.setProperty("--sea-c", t.sea[2]);
-      if (label) label.textContent = p.name;
-    }
-    THEME_PRESETS.forEach(function (p, i) {
-      var b = document.createElement("button");
-      b.style.background = p.bg;
-      b.title = p.name;
-      b.setAttribute("aria-label", p.name);
-      b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-      var dot = document.createElement("span");
-      dot.style.background = p.logoHex;
-      b.appendChild(dot);
-      b.addEventListener("click", function () {
-        apply(p);
-        for (var k = 0; k < row.children.length; k++) row.children[k].setAttribute("aria-pressed", "false");
-        b.setAttribute("aria-pressed", "true");
-      });
-      row.appendChild(b);
-    });
-    if (label) label.textContent = THEME_PRESETS[0].name;
-
-    // mostra/esconde o painel
-    var toggle = document.getElementById("themeToggle");
-    var panel = document.getElementById("themePanel");
-    if (toggle && panel) {
-      toggle.addEventListener("click", function () {
-        var closed = panel.hasAttribute("hidden");
-        if (closed) {
-          panel.removeAttribute("hidden");
-          toggle.setAttribute("aria-expanded", "true");
-          toggle.textContent = "Fechar";
-        } else {
-          panel.setAttribute("hidden", "");
-          toggle.setAttribute("aria-expanded", "false");
-          toggle.textContent = "Tema do site";
-        }
-      });
-    }
-  })();
 </script>
