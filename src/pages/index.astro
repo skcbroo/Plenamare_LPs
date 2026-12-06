@@ -487,12 +487,15 @@ const THEME_PRESETS = [
       r.setProperty("--sea-c", t.sea[2]);
       if (label) label.textContent = p.name;
     }
+    // Tema padrão do site: Sereno 2 (a página já abre nele).
+    var DEFAULT_IDX = THEME_PRESETS.findIndex(function (p) { return p.name === "Sereno 2"; });
+    if (DEFAULT_IDX < 0) DEFAULT_IDX = 0;
     THEME_PRESETS.forEach(function (p, i) {
       var b = document.createElement("button");
       b.style.background = p.bg;
       b.title = p.name;
       b.setAttribute("aria-label", p.name);
-      b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      b.setAttribute("aria-pressed", i === DEFAULT_IDX ? "true" : "false");
       var dot = document.createElement("span");
       dot.style.background = p.logoHex;
       b.appendChild(dot);
@@ -503,7 +506,7 @@ const THEME_PRESETS = [
       });
       row.appendChild(b);
     });
-    if (label) label.textContent = THEME_PRESETS[0].name;
+    apply(THEME_PRESETS[DEFAULT_IDX]);
 
     // mostra/esconde o painel
     var toggle = document.getElementById("themeToggle");

@@ -2,10 +2,10 @@
 import { NAV, waLink } from "../config/site";
 ---
 
-<header class="hdr">
+<header class="hdr" data-bg="dark">
   <div class="wrap hdr__row">
     <a href="/" class="hdr__brand" aria-label="Plenamare — início">
-      <img id="hdrLogo" class="hdr__logo" src="/logo.svg" alt="Plenamare" width="160" height="36" />
+      <img id="hdrLogo" class="hdr__logo" src="/logo-plenitude.svg" alt="Plenamare" width="160" height="36" />
     </a>
     <nav class="hdr__nav" aria-label="Principal">
       {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
@@ -15,7 +15,7 @@ import { NAV, waLink } from "../config/site";
       target="_blank"
       rel="noopener"
       id="hdrCta"
-      class="btn btn--pix hdr__cta"
+      class="btn btn--mint hdr__cta"
     >
       <svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.5 15.3L2 22l4.8-1.4A10 10 0 1012 2zm4.4 12.2c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 01-1.9-1.2 7.3 7.3 0 01-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4a.5.5 0 000-.4l-.8-1.9c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3A2.8 2.8 0 007 8.6a4.8 4.8 0 001 2.5 11 11 0 004.2 3.7c.6.3 1.1.4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1s.2-1 .1-1.1z"/></svg>
       Vender meu processo
@@ -52,7 +52,7 @@ import { NAV, waLink } from "../config/site";
   .btn--mint:hover { background: #fff; }
 
   /* header com fundo colorido/escuro — aplicado pelo seletor de temas (teste) */
-  .hdr[data-bg="dark"] { border-bottom-color: rgba(255, 255, 255, 0.16); }
+  .hdr[data-bg="dark"] { background: #1b3b45; border-bottom-color: rgba(255, 255, 255, 0.16); }
   .hdr[data-bg="dark"] .hdr__nav a { color: rgba(255, 255, 255, 0.82); }
   .hdr[data-bg="dark"] .hdr__nav a:hover { color: #fff; border-color: var(--plenitude); }
 
