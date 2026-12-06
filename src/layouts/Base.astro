@@ -18,6 +18,8 @@ const {
 
 const fullTitle = title ? `${title} · ${SITE.brand}` : `${SITE.brand} — ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://plenamare.com.br").href;
+// Card de preview (WhatsApp/redes): logo Plenamare sobre fundo Sereno. URL absoluta.
+const ogImage = new URL("/og-plenamare.png", Astro.site ?? "https://plenamare.com.br").href;
 ---
 
 <!doctype html>
@@ -37,7 +39,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://plenamare.c
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Plenamare Ativos Judiciais" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
