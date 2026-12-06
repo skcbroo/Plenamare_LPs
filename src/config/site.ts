@@ -13,7 +13,7 @@ export const SITE = {
   tagline: "Do aperto à vida plena.",
   // Pitch de elevador do brandbook, encurtado p/ meta description.
   description:
-    "Você ganhou, mas o dinheiro demora. A Plenamare compra seu processo trabalhista e paga à vista no Pix — com segurança, sem cobrar nada e com seu advogado junto.",
+    "Você ganhou, mas o dinheiro demora. A Plenamare compra seu processo trabalhista e paga à vista — com segurança, sem cobrar nada e com seu advogado junto.",
 
   domain: "plenamare.com.br", // a confirmar
 
