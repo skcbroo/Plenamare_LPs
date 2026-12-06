@@ -5,7 +5,7 @@ import { NAV, waLink } from "../config/site";
 <header class="hdr">
   <div class="wrap hdr__row">
     <a href="/" class="hdr__brand" aria-label="Plenamare — início">
-      <img id="hdrLogo" class="hdr__logo" src="/logo.svg" alt="Plenamare" width="160" height="36" />
+      <img id="hdrLogo" class="hdr__logo" src="/logo-plenitude.svg" alt="Plenamare" width="160" height="36" />
     </a>
     <nav class="hdr__nav" aria-label="Principal">
       {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
@@ -27,7 +27,7 @@ import { NAV, waLink } from "../config/site";
   .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: clamp(1.1rem, 0.5rem + 2.5vw, 2.2rem); }
   .hdr {
     position: sticky; top: 0; z-index: 50;
-    background: color-mix(in srgb, var(--leveza) 86%, transparent);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
