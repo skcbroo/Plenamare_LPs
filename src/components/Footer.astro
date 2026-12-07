@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="ft__grid">
       <div>
-        <img class="ft__logo" src="/logo-claro.svg" alt="Plenamare" width="180" height="40" />
+        <img class="ft__logo" src="/logo-claro.svg" alt={SITE.brandFull} width="180" height="40" />
         <p class="ft__tag">{SITE.tagline}</p>
         <p class="ft__note">A gente fica com a espera. A vida volta pra você.</p>
       </div>
@@ -38,7 +38,7 @@ const year = new Date().getFullYear();
     </div>
 
     <p class="ft__legal">
-      © {year} Plenamare · CNPJ {SITE.legal.cnpj} · A Plenamare não é escritório de
+      © {year} {SITE.brandFull} · CNPJ {SITE.legal.cnpj} · A Plenamare não é escritório de
       advocacia. Compramos processos trabalhistas já ganhos e pagamos no Pix.
     </p>
   </div>

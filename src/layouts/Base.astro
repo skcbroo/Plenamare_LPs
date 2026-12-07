@@ -16,7 +16,10 @@ const {
   bare = false,
 } = Astro.props;
 
-const fullTitle = title ? `${title} · ${SITE.brand}` : `${SITE.brand} — ${SITE.tagline}`;
+// Título da ABA (<title>): home curta = "Plenamare Ativos"; subpáginas = "X · Plenamare".
+const pageTitle = title ? `${title} · ${SITE.brand}` : SITE.titleTab;
+// Título do preview social (OG/WhatsApp): mantém a tagline na home.
+const ogTitle = title ? pageTitle : `${SITE.brand} — ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://plenamare.com.br").href;
 // Card de preview (WhatsApp/redes): logo Plenamare sobre fundo Sereno. URL absoluta.
 const ogImage = new URL("/og-plenamare.png", Astro.site ?? "https://plenamare.com.br").href;
@@ -27,15 +30,15 @@ const ogImage = new URL("/og-plenamare.png", Astro.site ?? "https://plenamare.co
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#fff9ee" />
 
     <!-- Open Graph / WhatsApp preview -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={SITE.brand} />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:site_name" content={SITE.brandFull} />
+    <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:url" content={canonical} />

@@ -10,6 +10,11 @@
  */
 export const SITE = {
   brand: "Plenamare",
+  // Nome curto que aparece na ABA do navegador (sem tagline).
+  titleTab: "Plenamare Ativos",
+  // Marca completa — usada em og:site_name e no rodapé p/ a busca casar com
+  // "Plenamare", "Plenamare Ativos" e "Plenamare Ativos Judiciais".
+  brandFull: "Plenamare Ativos Judiciais",
   tagline: "Do aperto à vida plena.",
   // Pitch de elevador do brandbook, encurtado p/ meta description.
   description:
