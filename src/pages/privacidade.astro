@@ -1,16 +1,116 @@
 ---
 import Base from "../layouts/Base.astro";
+import { SITE } from "../config/site";
+
+const atualizadoEm = "7 de dezembro de 2026";
 ---
 <Base title="Privacidade" description="Política de privacidade da Plenamare.">
   <section class="section">
-    <div class="container" style="max-width:46rem">
+    <div class="container legal" style="max-width:46rem">
       <h1>Política de privacidade</h1>
-      <p class="lead">Conteúdo a definir com o jurídico (LGPD).</p>
+      <p class="lead">
+        Aqui a gente explica, em linguagem simples, quais dados a Plenamare coleta,
+        para que usa, com quem compartilha e como você pode pedir para acessar ou apagar.
+      </p>
+      <p class="atualizado">Última atualização: {atualizadoEm}.</p>
+
+      <h2>1. Quem é o responsável pelos seus dados</h2>
       <p>
-        Esta página vai descrever, em linguagem simples, quais dados a Plenamare
-        coleta, pra que usa e como você pode pedir pra apagar. A gente nunca pede
-        senha, código ou Pix.
+        O responsável (controlador) é a <strong>{SITE.legal.razaoSocial}</strong> (“Plenamare”),
+        CNPJ {SITE.legal.cnpj}, com endereço em {SITE.legal.endereco}. Para qualquer assunto
+        sobre privacidade, fale com a gente em {SITE.email}.
+      </p>
+
+      <h2>2. Quais dados coletamos</h2>
+      <ul>
+        <li>
+          <strong>Dados que você informa:</strong> nome, telefone/WhatsApp, e-mail e as
+          informações sobre o seu processo que você nos envia para a avaliação.
+        </li>
+        <li>
+          <strong>Dados de navegação:</strong> informações técnicas comuns a qualquer site,
+          como páginas visitadas e dados aproximados de acesso, usados para entender o uso do site.
+        </li>
+      </ul>
+
+      <h2>3. Para que usamos os seus dados</h2>
+      <ul>
+        <li>Avaliar o seu processo e preparar uma eventual proposta de compra.</li>
+        <li>Entrar em contato com você sobre a negociação.</li>
+        <li>Cumprir o contrato de cessão de crédito, se a venda se concretizar.</li>
+        <li>Cumprir obrigações legais e regulatórias.</li>
+        <li>Melhorar o site e a nossa comunicação.</li>
+      </ul>
+
+      <h2>4. Com que base legal tratamos seus dados</h2>
+      <p>Tratamos seus dados conforme a LGPD (Lei nº 13.709/2018), com base, conforme o caso, em:</p>
+      <ul>
+        <li>execução de contrato e de procedimentos preliminares a ele (a avaliação que você pediu);</li>
+        <li>cumprimento de obrigação legal ou regulatória;</li>
+        <li>seu consentimento, quando aplicável;</li>
+        <li>legítimo interesse, para operar e melhorar o site e a comunicação.</li>
+      </ul>
+
+      <h2>5. Com quem compartilhamos</h2>
+      <p>
+        A Plenamare <strong>não vende</strong> seus dados. Compartilhamos apenas o necessário e com:
+      </p>
+      <ul>
+        <li>seu advogado e profissionais envolvidos na operação, quando necessário;</li>
+        <li>prestadores de serviço que nos apoiam (por exemplo, hospedagem e ferramentas de comunicação), sob obrigação de confidencialidade;</li>
+        <li>autoridades, quando houver determinação legal ou judicial.</li>
+      </ul>
+
+      <h2>6. Por quanto tempo guardamos</h2>
+      <p>
+        Mantemos seus dados apenas pelo tempo necessário às finalidades acima e ao cumprimento
+        de obrigações legais. Depois disso, eles são eliminados ou anonimizados.
+      </p>
+
+      <h2>7. Segurança</h2>
+      <p>
+        Adotamos medidas técnicas e organizacionais para proteger seus dados contra acesso
+        não autorizado, perda ou uso indevido. A Plenamare <strong>nunca</strong> pede sua senha,
+        código de verificação ou Pix — se alguém pedir isso em nosso nome, desconfie.
+      </p>
+
+      <h2>8. Seus direitos</h2>
+      <p>Você pode, a qualquer momento e gratuitamente, solicitar:</p>
+      <ul>
+        <li>confirmação de que tratamos seus dados e acesso a eles;</li>
+        <li>correção de dados incompletos ou desatualizados;</li>
+        <li>anonimização, bloqueio ou eliminação de dados desnecessários;</li>
+        <li>informação sobre com quem compartilhamos;</li>
+        <li>revogação do consentimento.</li>
+      </ul>
+      <p>
+        Para exercer qualquer um desses direitos, escreva para {SITE.email}.
+      </p>
+
+      <h2>9. Cookies</h2>
+      <p>
+        O site pode usar cookies e tecnologias semelhantes para funcionar corretamente e
+        entender o uso das páginas. Você pode gerenciar os cookies nas configurações do seu navegador.
+      </p>
+
+      <h2>10. Alterações desta política</h2>
+      <p>
+        Podemos atualizar esta política para refletir mudanças na operação ou na legislação.
+        A versão vigente é sempre a publicada nesta página, com a data de atualização no topo.
+      </p>
+
+      <h2>11. Fale com a gente</h2>
+      <p>
+        Dúvidas sobre privacidade ou sobre seus dados? Escreva para {SITE.email}
+        ou chame no WhatsApp {SITE.whatsapp.display}.
       </p>
     </div>
   </section>
 </Base>
+
+<style>
+  .legal h2 { margin-top: 2em; }
+  .legal ul { max-width: var(--maxw-prose); padding-left: 1.2em; margin: 0 0 1em; }
+  .legal li { margin-bottom: 0.5em; }
+  .legal .atualizado { color: var(--text-soft); font-size: 0.9rem; margin-top: -0.3em; }
+</style>

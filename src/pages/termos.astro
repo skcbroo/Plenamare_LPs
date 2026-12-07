@@ -1,15 +1,121 @@
 ---
 import Base from "../layouts/Base.astro";
+import { SITE } from "../config/site";
+
+const atualizadoEm = "7 de dezembro de 2026";
 ---
 <Base title="Termos de uso" description="Termos de uso do site da Plenamare.">
   <section class="section">
-    <div class="container" style="max-width:46rem">
+    <div class="container legal" style="max-width:46rem">
       <h1>Termos de uso</h1>
-      <p class="lead">Conteúdo a definir com o jurídico.</p>
+      <p class="lead">
+        Estes termos explicam, em linguagem simples, o que é o site da Plenamare,
+        como funciona o contato com a gente e quais são as regras de uso.
+      </p>
+      <p class="atualizado">Última atualização: {atualizadoEm}.</p>
+
+      <h2>1. Quem somos</h2>
       <p>
-        A Plenamare não é escritório de advocacia e não incentiva ninguém a entrar
-        com processo. Compramos processos trabalhistas já ganhos e pagamos no Pix.
+        Este site é da <strong>{SITE.legal.razaoSocial}</strong> (“Plenamare”),
+        inscrita no CNPJ {SITE.legal.cnpj}, com endereço em {SITE.legal.endereco}.
+        A Plenamare <strong>compra créditos de processos trabalhistas já ganhos</strong>
+        e paga à vista, via Pix.
+      </p>
+
+      <h2>2. O que a Plenamare é — e o que não é</h2>
+      <ul>
+        <li>
+          <strong>Não somos escritório de advocacia</strong> e não prestamos
+          consultoria ou serviço jurídico. Não indicamos, incentivamos nem
+          ajudamos ninguém a entrar com processo.
+        </li>
+        <li>
+          Compramos o <strong>crédito</strong> de processos trabalhistas que já
+          foram ganhos, por meio de <strong>cessão de crédito</strong>. Quem vende
+          recebe o valor combinado à vista e deixa de esperar o fim da execução.
+        </li>
+        <li>
+          O conteúdo do site é informativo. Ele <strong>não é uma oferta vinculante</strong>:
+          qualquer proposta de compra depende de análise do seu caso e é formalizada
+          em contrato próprio.
+        </li>
+      </ul>
+
+      <h2>3. Como funciona o contato</h2>
+      <ul>
+        <li>Você fala com a gente pelo WhatsApp oficial ou por e-mail e nos conta sobre o processo.</li>
+        <li>Fazemos uma <strong>avaliação gratuita</strong>, sem compromisso.</li>
+        <li>Se fizer sentido, apresentamos uma proposta. A venda só acontece se você aceitar e assinar o contrato de cessão de crédito.</li>
+        <li>Seu advogado pode (e deve) acompanhar todas as etapas.</li>
+      </ul>
+
+      <h2>4. Não cobramos nada de você</h2>
+      <p>
+        A avaliação e a negociação são <strong>gratuitas</strong>. A Plenamare nunca
+        pede pagamento, taxa, depósito ou “adiantamento” para avaliar ou comprar um processo.
+      </p>
+
+      <h2>5. Segurança e prevenção a golpes</h2>
+      <p>
+        A Plenamare <strong>nunca</strong> pede sua senha, código de verificação,
+        ou que você faça um Pix para a gente. Todo contato oficial acontece pelos
+        nossos canais:
+      </p>
+      <ul>
+        <li>WhatsApp: {SITE.whatsapp.display}</li>
+        <li>E-mail: {SITE.email}</li>
+      </ul>
+      <p>
+        Se alguém se passar pela Plenamare pedindo dinheiro ou dados sensíveis,
+        desconfie e fale conosco pelos canais acima.
+      </p>
+
+      <h2>6. Uso do site</h2>
+      <p>
+        Você se compromete a usar o site de forma lícita e de boa-fé. É proibido
+        tentar invadir, sobrecarregar ou prejudicar o funcionamento do site, bem como
+        copiar a marca, os textos e as imagens da Plenamare sem autorização — todos
+        são protegidos por direitos de propriedade intelectual.
+      </p>
+
+      <h2>7. Limitação de responsabilidade</h2>
+      <p>
+        As informações do site são fornecidas de boa-fé e podem ser atualizadas a
+        qualquer momento. A Plenamare não se responsabiliza por indisponibilidades
+        temporárias do site nem por decisões tomadas apenas com base em informações
+        gerais aqui publicadas — cada caso é analisado individualmente antes de qualquer proposta.
+      </p>
+
+      <h2>8. Links para outros sites</h2>
+      <p>
+        O site pode conter links para páginas de terceiros (por exemplo, redes sociais).
+        A Plenamare não controla nem se responsabiliza pelo conteúdo desses sites.
+      </p>
+
+      <h2>9. Alterações destes termos</h2>
+      <p>
+        Podemos atualizar estes termos para refletir mudanças na nossa operação ou na
+        legislação. A versão vigente é sempre a publicada nesta página, com a data de
+        atualização no topo.
+      </p>
+
+      <h2>10. Lei aplicável e foro</h2>
+      <p>
+        Estes termos são regidos pelas leis brasileiras. Fica eleito o foro da comarca
+        de Brasília/DF para resolver eventuais questões, salvo regra legal que determine foro diverso.
+      </p>
+
+      <h2>11. Fale com a gente</h2>
+      <p>
+        Dúvidas sobre estes termos? Escreva para {SITE.email} ou chame no WhatsApp {SITE.whatsapp.display}.
       </p>
     </div>
   </section>
 </Base>
+
+<style>
+  .legal h2 { margin-top: 2em; }
+  .legal ul { max-width: var(--maxw-prose); padding-left: 1.2em; margin: 0 0 1em; }
+  .legal li { margin-bottom: 0.5em; }
+  .legal .atualizado { color: var(--text-soft); font-size: 0.9rem; margin-top: -0.3em; }
+</style>
