@@ -58,5 +58,6 @@ export const NAV = [
   { href: "/#como-funciona", label: "Como funciona" },
   { href: "/#seguro", label: "É seguro?" },
   { href: "/#advogados", label: "Para advogados" },
+  { href: "/blog", label: "Blog" },
   { href: "/#duvidas", label: "Dúvidas" },
 ] as const;

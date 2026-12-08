@@ -1,0 +1,107 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+import { waLink } from "../../config/site";
+
+// Uma página estática por post publicado.
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
+
+const wa = waLink("Olá, quero avaliar meu processo com a Plenamare");
+---
+
+<Base
+  title={post.data.seoTitle ?? post.data.title}
+  description={post.data.seoDescription ?? post.data.excerpt}
+>
+  <article>
+    <!-- ─── HERO (faixa Sereno — contraste do /proposta) ─── -->
+    <header class="phero">
+      <div class="wrap phero__in">
+        <a href="/blog/" class="phero__back">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          Blog
+        </a>
+        <p class="phero__cat">{post.data.category}</p>
+        <h1>{post.data.title}</h1>
+        <p class="phero__meta">{post.data.author} · {fmt(post.data.date)}</p>
+      </div>
+    </header>
+
+    {post.data.cover && (
+      <div class="wrap">
+        <img class="pcover" src={post.data.cover} alt={post.data.title} />
+      </div>
+    )}
+
+    <!-- ─── CONTEÚDO ─── -->
+    <div class="wrap">
+      <div class="prose">
+        <Content />
+      </div>
+
+      <!-- CTA de fim de post -->
+      <aside class="postcta">
+        <p class="postcta__eyebrow">Do aperto à vida plena</p>
+        <h2>Quer avaliar o seu caso com a gente?</h2>
+        <p class="postcta__lead">
+          A avaliação é gratuita, sem compromisso, e seu advogado pode entrar na conversa. A espera
+          fica com a gente; a vida volta pra você.
+        </p>
+        <a href={wa} target="_blank" rel="noopener" class="btn btn--mint">
+          <svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.5 15.3L2 22l4.8-1.4A10 10 0 1012 2zm4.4 12.2c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 01-1.9-1.2 7.3 7.3 0 01-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4a.5.5 0 000-.4l-.8-1.9c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3A2.8 2.8 0 007 8.6a4.8 4.8 0 001 2.5 11 11 0 004.2 3.7c.6.3 1.1.4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1s.2-1 .1-1.1z"/></svg>
+          Falar com a Plenamare
+        </a>
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .wrap { width: 100%; max-width: var(--maxw-prose); margin-inline: auto; padding-inline: clamp(1.1rem, 0.5rem + 2.5vw, 2.2rem); }
+
+  /* HERO escuro — mesmo contraste do /proposta: fundo Sereno + acento Plenitude + texto claro */
+  .phero { background: linear-gradient(165deg, var(--sea-a) 0%, var(--sea-b) 75%, var(--sea-c) 150%); color: var(--leveza); padding-block: clamp(3rem, 2rem + 4vw, 5rem) clamp(2.4rem, 1.6rem + 3vw, 4rem); }
+  .phero__in { max-width: var(--maxw-prose); text-align: center; }
+  .phero__back { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 700; color: var(--accent-bright); text-decoration: none; margin-bottom: 1.4rem; }
+  .phero__back:hover { color: #fff; }
+  .phero__cat { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-bright); margin: 0 0 0.8rem; }
+  .phero h1 { color: #fff; font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3rem); line-height: 1.12; margin: 0 auto; max-width: 20ch; }
+  .phero__meta { margin: 1.2rem 0 0; font-size: 0.9rem; color: rgba(255, 255, 255, 0.72); }
+
+  .pcover { width: 100%; border-radius: var(--r-lg); margin-top: -2rem; box-shadow: var(--sh-card); max-height: 420px; object-fit: cover; }
+
+  /* CONTEÚDO — tipografia da marca (Iowan nos títulos, ZT Nature no corpo) */
+  .prose { padding-block: clamp(2.5rem, 1.5rem + 3vw, 3.5rem) 1rem; font-size: 1.1rem; line-height: 1.78; color: var(--text); }
+  .prose :global(h2) { font-family: var(--font-d); font-size: clamp(1.5rem, 1.2rem + 1vw, 1.95rem); color: var(--confianca); margin: 2.4rem 0 0.8rem; line-height: 1.2; }
+  .prose :global(h3) { font-family: var(--font-d); font-size: 1.3rem; color: var(--confianca); margin: 1.8rem 0 0.6rem; }
+  .prose :global(p) { margin: 0 0 1.15rem; max-width: none; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.4rem; margin: 0 0 1.3rem; }
+  .prose :global(li) { margin: 0.5rem 0; padding-left: 0.2rem; }
+  .prose :global(li)::marker { color: var(--accent); }
+  .prose :global(strong) { color: var(--text); font-weight: 800; }
+  .prose :global(a) { color: var(--confianca); font-weight: 700; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--plenitude) 70%, transparent); text-underline-offset: 3px; }
+  .prose :global(a:hover) { color: var(--plenitude-700); }
+  .prose :global(blockquote) { border-left: 3px solid var(--plenitude); padding-left: 1.1rem; margin: 1.5rem 0; color: var(--text-soft); font-style: italic; }
+  .prose :global(img) { border-radius: var(--r); margin: 1.5rem 0; }
+
+  /* CTA DE FIM DE POST */
+  .postcta { margin: 1rem 0 clamp(3rem, 2rem + 4vw, 5rem); padding: clamp(1.8rem, 1.2rem + 2vw, 2.6rem); border-radius: var(--r-lg); background: var(--leveza-2); border: 1px solid var(--line); text-align: center; }
+  .postcta__eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.7rem; }
+  .postcta h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); color: var(--confianca); margin: 0 0 0.6rem; }
+  .postcta__lead { color: var(--text-soft); max-width: 40ch; margin: 0 auto 1.6rem; }
+
+  .btn { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-b); font-weight: 700; font-size: 1.03rem; line-height: 1; padding: 1.05rem 1.7rem; border-radius: var(--pill); border: 2px solid transparent; cursor: pointer; text-decoration: none; transition: transform 0.18s var(--ease), background-color 0.18s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--mint { background: var(--plenitude); color: var(--sereno); }
+  .btn--mint:hover { background: #fff; }
+  .wa { width: 19px; height: 19px; flex: none; }
+</style>
