@@ -20,7 +20,20 @@ const serve = sirv("dist", {
 
 const port = process.env.PORT || 3000;
 
+// Domínio canônico é o apex (plenamare.com.br). Qualquer acesso via www
+// cai no apex com 301 — mantém SEO consolidado numa URL só (igual ao
+// `site` do astro.config.mjs e às canônicas).
+const CANONICAL_HOST = process.env.CANONICAL_HOST || "plenamare.com.br";
+
 createServer((req, res) => {
+  const host = (req.headers.host || "").toLowerCase();
+  if (host === `www.${CANONICAL_HOST}`) {
+    res.statusCode = 301;
+    res.setHeader("location", `https://${CANONICAL_HOST}${req.url}`);
+    res.end();
+    return;
+  }
+
   serve(req, res, () => {
     res.statusCode = 404;
     res.setHeader("content-type", "text/html; charset=utf-8");
