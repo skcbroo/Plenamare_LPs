@@ -406,6 +406,9 @@ html.js .frame.rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezi
 .fm button:hover{background:var(--confianca-2)}
 .fm .ok{display:none;padding:14px;border-radius:10px;background:rgba(34,72,112,.1);font-size:15px;line-height:1.45}
 .fm.sent .ok{display:block}
+.fm .err{display:none;padding:14px;border-radius:10px;background:rgba(142,71,54,.12);color:var(--acolhimento-2);font-size:15px;line-height:1.45}
+.fm.error .err{display:block}
+.fm.sending button{opacity:.65;pointer-events:none}
 .fm small{font-size:12.5px;line-height:1.45;opacity:.7}
 @media (max-width:860px){.ct-t,.fm{grid-column:1/-1}.fm{margin-top:36px}}
 @media (max-width:480px){.fm .two{grid-template-columns:1fr}}
@@ -421,6 +424,7 @@ html.js .frame.rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezi
       <p class="ct-wa"><svg class="ico" style="width:26px;height:26px;align-self:center" aria-hidden="true"><use href="#i-envelope-simple"/></svg><span class="lb" style="opacity:.6">Ou por e-mail</span><a href="mailto:contato@plenamare.com.br">contato@plenamare.com.br</a></p>
     </div>
     <form class="fm rv" novalidate>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label>Nome<input name="nome" autocomplete="name" required></label>
       <div class="two">
         <label>OAB e UF<input name="oab" placeholder="000000 / SP" required></label>
@@ -431,7 +435,8 @@ html.js .frame.rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezi
         <select name="volume"><option value="">Selecione</option><option>Até 10</option><option>De 11 a 50</option><option>De 51 a 200</option><option>Mais de 200</option></select>
       </label>
       <button type="submit">Quero ser parceiro</button>
-      <p class="ok" role="status">Pronto! Abrimos seu e-mail com os dados para enviar à Plenamare. O time de parcerias responde em seguida.</p>
+      <p class="ok" role="status">Recebemos seus dados! O time de parcerias da Plenamare entra em contato pelo WhatsApp em breve.</p>
+      <p class="err" role="alert">Não conseguimos enviar agora. Tente de novo em instantes ou chame no WhatsApp acima.</p>
       <small>Ao enviar, você concorda em receber o contato da Plenamare sobre a parceria.</small>
     </form>
   </div>
@@ -538,18 +543,29 @@ body.clean .wf button{background:rgba(255,249,238,.16);color:var(--leveza)}
     var i=d.createElement('span'); i.textContent=txt; r.appendChild(i); b.replaceChild(r,t);
   });
 
-  // formulário: por enquanto o envio abre o e-mail para contato@plenamare.com.br
-  // (depois trocamos pela notificação dos admins via sistema)
+  // formulário "Quero ser parceiro": envia direto para a API (sem abrir e-mail).
+  var API='https://api.plenamare.com.br';
   var f=d.querySelector('.fm');
+  var btn=f.querySelector('button[type=submit]');
+  var btnTxt=btn?btn.textContent:'';
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(!f.checkValidity()){ f.reportValidity(); return; }
     var v=function(n){ var el=f.elements[n]; return el&&el.value?el.value.trim():''; };
-    var corpo='Nome: '+v('nome')+'\nOAB/UF: '+v('oab')+'\nWhatsApp: '+v('whatsapp')+'\nEscritório: '+v('escritorio')+'\nProcessos ativos: '+v('volume');
-    var assunto='Novo parceiro — '+v('nome');
-    window.location.href='mailto:contato@plenamare.com.br?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(corpo);
-    f.classList.add('sent');
-    var ok=f.querySelector('.ok'); if(ok){ ok.setAttribute('tabindex','-1'); ok.focus&&ok.focus(); }
+    var dados={ nome:v('nome'), oab:v('oab'), whatsapp:v('whatsapp'), escritorio:v('escritorio'), volume:v('volume'), website:v('website') };
+    f.classList.remove('error'); f.classList.add('sending');
+    if(btn){ btn.disabled=true; btn.textContent='Enviando…'; }
+    fetch(API+'/api/parceiro-advogado',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(dados) })
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(){
+        f.classList.remove('sending'); f.classList.add('sent');
+        if(btn){ btn.textContent='Enviado ✓'; }
+        var ok=f.querySelector('.ok'); if(ok){ ok.setAttribute('tabindex','-1'); ok.focus&&ok.focus(); }
+      })
+      .catch(function(){
+        f.classList.remove('sending'); f.classList.add('error');
+        if(btn){ btn.disabled=false; btn.textContent=btnTxt; }
+      });
   });
 })();
 </script>
