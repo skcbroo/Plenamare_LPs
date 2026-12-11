@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plenamare para Advogados</title>
-<meta name="description" content="Wireframe da landing page da Plenamare para advogados trabalhistas parceiros. Textos sugeridos para aprovação.">
+<title>Plenamare | Advogados parceiros</title>
+<meta name="description" content="A Plenamare antecipa créditos de processos trabalhistas: seu cliente recebe agora e seus honorários também. Conheça a parceria para advogados.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#5e3023">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
@@ -72,7 +73,7 @@ html.js .frame.rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezi
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
+<body class="clean">
 <!--SPRITE-->
 
 <!-- ============ MENU ============ -->
@@ -207,7 +208,6 @@ html.js .frame.rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezi
         <div><p>Pagamento à vista na conta do cliente e pagamento dos honorários do escritório, logo depois da assinatura do contrato.</p><span class="tag">Pix em até 48 horas</span></div>
       </article>
     </div>
-    <span class="nt">Prazos aprovados. Falta só confirmar se o contrato sempre passa pelo advogado antes da assinatura.</span>
     <div class="cx dk rv">
       <p class="lb cx-lb"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-vault"/></svg>Diferencial</span></p>
       <p class="big">Capital disponível para comprar. Sem fila de espera.</p>
@@ -253,7 +253,7 @@ html.js .frame.rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezi
       <ul data-stagger>
         <li><div class="tm-ph"><img src="img/socio-breno.webp" width="900" height="900" loading="lazy" decoding="async" alt="Breno Barreto, diretor de operações da Plenamare"></div><h3>Breno Barreto</h3><p>Diretor de operações</p></li>
         <li><div class="tm-ph"><img src="img/socio-lucas.webp" width="900" height="900" loading="lazy" decoding="async" alt="Lucas Midlej, diretor executivo da Plenamare"></div><h3>Lucas Midlej</h3><p>Diretor executivo</p></li>
-        <li><div class="tm-ph"><img src="img/socio-guilherme.webp" width="900" height="900" loading="lazy" decoding="async" alt="Guilherme José de Paula, diretor de tecnologia da Plenamare"></div><h3>Guilherme José de Paula</h3><p>Diretor de tecnologia</p></li>
+        <li><div class="tm-ph"><img src="img/socio-guilherme.webp" width="900" height="900" loading="lazy" decoding="async" alt="Guilherme José, diretor de tecnologia da Plenamare"></div><h3>Guilherme José</h3><p>Diretor de tecnologia</p></li>
       </ul>
     </div>
   </div>
@@ -288,14 +288,14 @@ html.js .frame.rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezi
       <article>
         <p class="lb pill">Nível 2</p>
         <h3>Parceiro recorrente</h3>
-        <p class="req">A partir de <span class="ph">X processos por mês</span></p>
+        <p class="req">A partir de um volume mensal recorrente</p>
         <ul><li>Tudo do nível 1</li><li>Análise com prioridade na fila</li><li>Relatório mensal da carteira</li><li>Apoio em cálculos</li><li>Benefícios exclusivos</li></ul>
       </article>
       <article>
         <p class="lb pill">Nível 3</p>
         <h3>Parceiro estratégico</h3>
-        <p class="req">A partir de <span class="ph">X processos por mês</span></p>
-        <ul><li>Tudo do nível 2</li><li>Condições especiais de <span class="ph">a definir</span></li><li>Encontros e conteúdos jurídicos exclusivos</li></ul>
+        <p class="req">A partir de um volume mensal elevado</p>
+        <ul><li>Tudo do nível 2</li><li>Condições especiais de negociação</li><li>Encontros e conteúdos jurídicos exclusivos</li></ul>
       </article>
     </div>
     <span class="nt pa-note">Níveis aprovados. Falta definir quantos processos por mês valem para os níveis 2 e 3 e as condições especiais do nível 3, e confirmar com o Guilherme o sistema de acompanhamento processual no nível 1. Antes de publicar, validar com o jurídico: os benefícios ficam ligados ao escritório, sem anunciar comissão por indicação de cliente.</span>
@@ -333,7 +333,7 @@ html.js .frame.rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezi
 .dp .slot{min-height:clamp(240px,22vw,320px)}
 @media (max-width:860px){.dp{grid-template-columns:1fr}}
 </style>
-<section class="sec" id="depoimentos" style="padding-top:clamp(40px,6vw,90px)">
+<section class="sec" id="depoimentos" style="padding-top:clamp(40px,6vw,90px);display:none">
   <div class="wrap">
     <header class="sh"><div class="sh-top"><span class="lb pill">Depoimentos</span></div></header>
     <div class="dp" data-stagger>
@@ -418,9 +418,8 @@ html.js .frame.rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezi
         <select name="volume"><option value="">Selecione</option><option>Até 10</option><option>De 11 a 50</option><option>De 51 a 200</option><option>Mais de 200</option></select>
       </label>
       <button type="submit">Quero ser parceiro</button>
-      <p class="ok" role="status">Formulário de demonstração. No site final, o envio vai direto para o time de parcerias.</p>
+      <p class="ok" role="status">Pronto! Abrimos seu e-mail com os dados para enviar à Plenamare. O time de parcerias responde em seguida.</p>
       <small>Ao enviar, você concorda em receber o contato da Plenamare sobre a parceria.</small>
-      <span class="nt">Definir se o envio vai para o WhatsApp (61) 99186-7231, para o contato@plenamare.com.br ou para um CRM, e quem responde.</span>
     </form>
   </div>
 </section>
@@ -440,7 +439,7 @@ html.js .frame.rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezi
   <div class="wrap">
     <div class="foot">
       <svg class="ic i-h" role="img" aria-label="Plenamare Ativos Judiciais"><use href="#pm-h"/></svg>
-      <p>CNPJ 64.534.322/0001-01 · <a href="mailto:contato@plenamare.com.br">contato@plenamare.com.br</a> · <span class="ph">Endereço</span></p>
+      <p>CNPJ 64.534.322/0001-01 · <a href="mailto:contato@plenamare.com.br">contato@plenamare.com.br</a> · <span>SHN Quadra 1, Lote A — Asa Norte, Edifício Le Quartier, Brasília/DF</span></p>
       <a href="#topo" data-go="topo">Voltar ao topo</a>
     </div>
   </div>
@@ -453,7 +452,6 @@ html.js .frame.rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezi
 body.clean .wf button{background:rgba(255,249,238,.16);color:var(--leveza)}
 @media (max-width:520px){.wf span{display:none}}
 </style>
-<div class="wf" role="region" aria-label="Notas do wireframe"><span>Wireframe v1 · 09/12</span><button type="button" id="wfBtn" aria-pressed="true">Notas: ligadas</button></div>
 
 <script>
 (function(){
@@ -527,16 +525,19 @@ body.clean .wf button{background:rgba(255,249,238,.16);color:var(--leveza)}
     var i=d.createElement('span'); i.textContent=txt; r.appendChild(i); b.replaceChild(r,t);
   });
 
-  // notas do wireframe: liga e desliga as marcações para ver a página limpa
-  var b=d.getElementById('wfBtn');
-  b.addEventListener('click',function(){
-    var off=d.body.classList.toggle('clean');
-    b.textContent=off?'Notas: desligadas':'Notas: ligadas'; b.setAttribute('aria-pressed',off?'false':'true');
-  });
-
-  // formulário de demonstração
+  // formulário: por enquanto o envio abre o e-mail para contato@plenamare.com.br
+  // (depois trocamos pela notificação dos admins via sistema)
   var f=d.querySelector('.fm');
-  f.addEventListener('submit',function(e){ e.preventDefault(); f.classList.add('sent'); f.querySelector('.ok').focus&&f.querySelector('.ok').setAttribute('tabindex','-1'); });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.checkValidity()){ f.reportValidity(); return; }
+    var v=function(n){ var el=f.elements[n]; return el&&el.value?el.value.trim():''; };
+    var corpo='Nome: '+v('nome')+'\nOAB/UF: '+v('oab')+'\nWhatsApp: '+v('whatsapp')+'\nEscritório: '+v('escritorio')+'\nProcessos ativos: '+v('volume');
+    var assunto='Novo parceiro — '+v('nome');
+    window.location.href='mailto:contato@plenamare.com.br?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(corpo);
+    f.classList.add('sent');
+    var ok=f.querySelector('.ok'); if(ok){ ok.setAttribute('tabindex','-1'); ok.focus&&ok.focus(); }
+  });
 })();
 </script>
 </body>
