@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plenamare para Advogados</title>
+<meta name="description" content="Wireframe da landing page da Plenamare para advogados trabalhistas parceiros. Textos sugeridos para aprovação.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5e3023">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* Plano: mesmo sistema do site da identidade (creme, capítulos numerados com fios finos, títulos enormes em Iowan), agora com o marrom Acolhimento e o azul Confiança como cores principais, para um tom mais sério e jurídico. Marcações em amarelo = notas do wireframe. */
+:root{--plenitude:#80cebf;--confianca:#224870;--confianca-2:#326ca0;--sereno:#122c34;--prosperidade:#efa30a;--prosperidade-2:#ba7b09;--leveza:#fff9ee;--leveza-2:#ccc7c0;--acolhimento:#5e3023;--acolhimento-2:#8e4736;--ink:#3d1f16;--paper:#fff9ee;--rule:rgba(61,31,22,.16);--card:#f3eadb;--serif:"Iowan PM","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"ZT Nature","Helvetica Neue",Helvetica,Arial,sans-serif;--gut:clamp(16px,4vw,56px);--r:clamp(14px,1.6vw,24px);--degrade:radial-gradient(70% 90% at 100% 100%,rgba(142,71,54,.55) 0%,rgba(142,71,54,0) 65%),linear-gradient(150deg,#2e140d 0%,#4a2419 45%,#5e3023 100%);color-scheme:light}
+@font-face{font-family:"Iowan PM";src:url(fonts/iowan-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Iowan PM";src:url(fonts/iowan-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"ZT Nature";src:url(fonts/zt-nature-vf.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}img{height:auto}
+h1,h2,h3,p,dl,dd,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--prosperidade);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1680px;margin-inline:auto;padding-inline:var(--gut)}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px)}
+.lb{font:600 12px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--leveza)}
+.pill .ico{width:18px;height:18px;color:var(--leveza)}
+.dk .pill{box-shadow:inset 0 0 0 1px rgba(255,249,238,.22)}
+.i-sym{aspect-ratio:.9058}.i-h{aspect-ratio:4.4425}.i-mao{aspect-ratio:2.5975}
+.ic{fill:currentColor;width:100%;height:auto}
+.frame{border-radius:var(--r);overflow:hidden;background:rgba(61,31,22,.06)}.frame img{width:100%;height:100%;object-fit:cover}
+.sec{padding-block:clamp(72px,10vw,160px)}
+.sh{border-top:1px solid var(--rule);margin-bottom:clamp(28px,4vw,64px)}
+.sh-top{display:flex;justify-content:space-between;gap:16px;padding-block:14px}
+.sh h2{font:400 clamp(60px,11.5vw,200px)/.88 var(--serif);letter-spacing:-.035em;grid-column:1/9;padding-top:clamp(20px,4vw,64px);text-wrap:balance}
+.sh .lead{grid-column:9/13;align-self:end;font:600 clamp(18px,1.5vw,23px)/1.3 var(--sans);letter-spacing:-.015em;padding-bottom:.6em;max-width:32ch}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}.btn b{font-weight:400;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.btn:hover b{transform:translateX(4px)}
+/* wireframe: textos a confirmar e notas para os sócios */
+.ph{background:rgba(239,163,10,.2);box-shadow:inset 0 -1px 0 var(--prosperidade-2);border-radius:3px;padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.nt{display:block;margin-top:14px;max-width:46ch;padding:10px 13px;border:1px dashed var(--prosperidade-2);border-radius:10px;background:rgba(239,163,10,.1);color:#6b4605;font:400 13px/1.45 var(--sans);letter-spacing:0;text-transform:none;text-align:left}
+.nt::before{content:"Para os sócios";display:block;font:600 10.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;color:var(--prosperidade-2)}
+.dk .nt{color:#f6dca6;background:rgba(239,163,10,.12);border-color:rgba(239,163,10,.6)}.dk .nt::before{color:var(--prosperidade)}
+.dk .ph{background:rgba(239,163,10,.26);box-shadow:inset 0 -1px 0 var(--prosperidade)}
+.dk .fm .nt{color:#6b4605;background:rgba(239,163,10,.1);border-color:var(--prosperidade-2)}.dk .fm .nt::before{color:var(--prosperidade-2)}.dk .fm .ph{background:rgba(239,163,10,.2);box-shadow:inset 0 -1px 0 var(--prosperidade-2)}
+body.clean .nt{display:none}body.clean .ph{background:none;box-shadow:none;padding:0}
+.slot{display:grid;place-items:center;text-align:center;padding:24px;border:1px dashed rgba(61,31,22,.35);border-radius:var(--r);background:repeating-linear-gradient(135deg,rgba(94,48,35,.06) 0 12px,transparent 12px 24px);font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(61,31,22,.7)}
+.slot span{display:block;max-width:30ch}
+.ico{width:34px;height:34px;color:var(--confianca);flex:none}.dk .ico{color:var(--leveza)}
+.slot.photo{place-items:center start;align-content:center;text-align:left;gap:12px;padding:clamp(20px,2.4vw,40px);text-transform:none;letter-spacing:0;font:400 15px/1.5 var(--sans);color:rgba(61,31,22,.78)}
+.slot.photo b{font:600 12px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--acolhimento)}
+.slot.photo p{max-width:42ch}
+.dk .slot.photo{border-color:rgba(255,249,238,.4);background:repeating-linear-gradient(135deg,rgba(255,249,238,.06) 0 12px,transparent 12px 24px);color:rgba(255,249,238,.8)}
+.dk .slot.photo b{color:var(--leveza)}
+/* movimento: entradas suaves, sempre de baixo para cima, sem nada saltitante */
+html.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}html.js .rv.in{opacity:1;transform:none}
+html.js [data-words] .w{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0s) + var(--i)*55ms)}
+html.js [data-words].in .w{opacity:1;transform:none}
+html.js [data-stagger]>*{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),box-shadow .4s,translate .4s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*110ms)}
+html.js [data-stagger].in>*{opacity:1;transform:none}
+[data-fill] .w{opacity:.16;transition:opacity .45s ease}[data-fill] .w.on{opacity:1}
+html.js .sh{border-top-color:transparent;position:relative}html.js .sh::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--rule);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}html.js .sh.in::before{transform:none}
+html.js .slot.photo.rv{opacity:1;transform:none;clip-path:inset(14% 10% 14% 10% round var(--r));transition:clip-path 1.4s cubic-bezier(.2,.7,.2,1) var(--d,0s)}html.js .slot.photo.rv.in{clip-path:inset(0 0 0 0 round var(--r))}
+.roll{display:inline-block;position:relative;overflow:hidden;vertical-align:top;line-height:1.15}.roll>span{display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.roll::after{content:attr(data-t);position:absolute;left:0;top:100%;white-space:nowrap;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+a:hover>.roll>span,button:hover>.roll>span,a:hover>.roll::after,button:hover>.roll::after{transform:translateY(-100%)}
+html.js .frame.rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}html.js .frame.rv.in img{transform:none}
+@media (max-width:860px){.sh h2,.sh .lead{grid-column:1/-1}.sh .lead{padding-top:18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!--SPRITE-->
+
+<!-- ============ MENU ============ -->
+<style>
+.nav{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);transition:transform .55s cubic-bezier(.2,.7,.2,1);display:flex;align-items:center;gap:4px;padding:6px;border-radius:20px;background:rgba(255,249,238,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(61,31,22,.08),0 10px 30px -12px rgba(61,31,22,.4);max-width:calc(100vw - 24px)}
+.nav-home{display:flex;align-items:center;gap:10px;padding-right:10px;text-decoration:none;font:600 15px/1 var(--sans);white-space:nowrap}
+.nav-tile{width:36px;height:36px;border-radius:11px;background:var(--confianca);color:var(--leveza);display:grid;place-items:center;flex:none}.nav-tile svg{width:20px}
+.nav a.nl{display:flex;gap:7px;align-items:baseline;padding:10px 12px;border-radius:14px;text-decoration:none;font:600 13.5px/1 var(--sans);white-space:nowrap;transition:background .25s,color .25s}
+.nav a.nl i{font-style:normal;font-size:11px;opacity:.55;font-variant-numeric:tabular-nums}
+.nav a.nl:hover{background:rgba(61,31,22,.07)}.nav a.nl.on{background:rgba(61,31,22,.1)}
+.nav .nav-cta{margin-left:4px;padding:11px 16px;border-radius:14px;background:var(--confianca);color:var(--leveza);font:600 13.5px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:background .25s}
+.nav .nav-cta:hover{background:var(--confianca-2)}
+@media (max-width:1000px){.nav a.nl{display:none}}
+.nav.hide{transform:translate(-50%,calc(-100% - 24px))}
+@media (max-width:420px){.nav-home span:not(.nav-tile){display:none}}
+</style>
+<nav class="nav" aria-label="Seções">
+  <a class="nav-home" href="#topo" data-go="topo" aria-label="Plenamare, início"><span class="nav-tile"><svg class="ic i-sym"><use href="#pm-sym"/></svg></span><span>Plenamare</span></a>
+  <a class="nl" href="#como-funciona" data-go="como-funciona"><i>01</i>Como funciona</a>
+  <a class="nl" href="#vantagens" data-go="vantagens"><i>02</i>Vantagens</a>
+  <a class="nl" href="#parceria" data-go="parceria"><i>03</i>Parceria</a>
+  <a class="nl" href="#duvidas" data-go="duvidas"><i>04</i>Dúvidas</a>
+  <a class="nav-cta" href="#contato" data-go="contato">Quero ser parceiro</a>
+</nav>
+
+<!-- ============ CAPA ============ -->
+<style>
+.hero{position:relative;overflow:hidden;background:var(--acolhimento);color:var(--leveza)}
+.hero::before{content:"";position:absolute;inset:-25%;background:radial-gradient(34% 42% at 76% 28%,rgba(142,71,54,.55),transparent 70%),radial-gradient(30% 40% at 90% 76%,rgba(46,20,13,.75),transparent 70%),radial-gradient(30% 36% at 20% 90%,rgba(46,20,13,.7),transparent 70%),radial-gradient(22% 30% at 58% 94%,rgba(255,249,238,.1),transparent 70%);filter:blur(30px)}
+.hero-in{position:relative;z-index:1;align-items:stretch;row-gap:40px;padding-top:clamp(104px,14vh,150px);padding-bottom:clamp(28px,5vh,56px);min-height:clamp(640px,94vh,960px)}
+.hero-txt{grid-column:1/8;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(36px,6vh,80px)}
+.hero h1{font:400 clamp(44px,6.6vw,118px)/.92 var(--serif);letter-spacing:-.035em;margin-top:clamp(18px,2.4vw,34px);text-wrap:balance}
+.hero h1 em{display:block;font-style:italic;color:rgba(255,249,238,.72)}
+
+.hero-foot{display:flex;flex-direction:column;gap:24px;max-width:560px}
+.hero-sub{font:600 clamp(19px,1.7vw,26px)/1.25 var(--sans);letter-spacing:-.015em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-cta .b1{background:var(--leveza);color:var(--acolhimento)}.hero-cta .b2{box-shadow:inset 0 0 0 1px rgba(255,249,238,.45)}
+.hero-ph{grid-column:8/13;align-self:end;display:flex;flex-direction:column;gap:12px}
+.hero-ph .frame{aspect-ratio:4/5;width:100%;background:rgba(255,249,238,.06)}.hero-ph .frame img{object-position:60% 30%}
+.hero-ph figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,249,238,.25);padding-top:12px;font:400 14px/1.35 var(--sans)}
+.hero-ph figcaption b{font-weight:600}
+@media (max-width:860px){.hero-in{min-height:0}.hero-txt,.hero-ph{grid-column:1/-1}.hero-ph{max-width:460px}}
+</style>
+<header class="hero dk" id="topo">
+  <div class="wrap g12 hero-in">
+    <div class="hero-txt">
+      <div>
+        <p class="lb pill rv">Para advogados trabalhistas</p>
+        <h1 data-words style="--d:.15s">Seu cliente recebe agora. <em>Seus honorários também.</em></h1>
+      </div>
+      <div class="hero-foot">
+        <p class="hero-sub rv" style="--d:.55s">A Plenamare compra créditos de processos trabalhistas e paga à vista, sem esperar o fim da execução.</p>
+        <div class="hero-cta rv" style="--d:.7s">
+          <a class="btn b1" href="#contato" data-go="contato">Quero ser parceiro <b aria-hidden="true">→</b></a>
+          <a class="btn b2" href="#como-funciona" data-go="como-funciona">Ver como funciona</a>
+        </div>
+      </div>
+    </div>
+    <figure class="hero-ph">
+      <div class="frame rv" style="--d:.25s"><img src="img/hero-lucas.webp" width="1200" height="1500" fetchpriority="high" decoding="async" alt="Lucas Midlej, diretor executivo da Plenamare, com uma colaboradora no escritório"></div>
+      <figcaption><b>Lucas Midlej</b><span>Diretor executivo e advogado</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- ============ MANIFESTO ============ -->
+<style>
+.man{padding-block:clamp(72px,10vw,160px)}
+.man-t{grid-column:1/8;display:flex;flex-direction:column;gap:clamp(18px,2vw,30px)}
+.man-t p{font:400 clamp(21px,2.2vw,34px)/1.3 var(--sans);letter-spacing:-.015em;text-wrap:pretty;max-width:30ch}
+
+.man-t p.sig{font:italic 400 clamp(34px,4.6vw,76px)/1 var(--serif);letter-spacing:-.02em;max-width:none;margin-top:clamp(12px,2vw,28px)}
+.man-f{grid-column:9/13;align-self:end}.man-f .frame{aspect-ratio:3/4}
+.man .lb{grid-column:1/-1;margin-bottom:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;border-top:1px solid var(--rule);padding-top:14px}
+@media (max-width:860px){.man-t,.man-f{grid-column:1/-1}.man-f{margin-top:36px;max-width:420px}}
+</style>
+<section class="man" id="manifesto">
+  <div class="wrap g12">
+    <p class="lb"><span class="pill">Por que a Plenamare existe</span></p>
+    <div class="man-t" data-fill>
+      <p>Você estudou o caso, montou a tese e ganhou.</p>
+      <p>Mas a execução demora, o cliente aperta e cada ligação cobrando o dinheiro desgasta a relação com o escritório.</p>
+      <p>A Plenamare existe para encurtar esse caminho.</p>
+      <p class="sig">Tudo às claras, do começo ao Pix.</p>
+    </div>
+    <figure class="man-f">
+      <div class="frame rv"><img src="img/equipe-atendimento.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="Colaboradora da Plenamare trabalhando no escritório"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 01 COMO FUNCIONA ============ -->
+<style>
+.st-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-height:clamp(380px,46vh,480px)}
+.st{min-width:0;border-radius:var(--r);background:var(--card);color:var(--ink);transition:translate .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;padding:clamp(16px,1.6vw,26px);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.st:hover,.tr article:hover{translate:0 -4px;box-shadow:0 18px 34px -24px rgba(61,31,22,.45)}
+.st-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.st-n{font:400 clamp(56px,6vw,104px)/.9 var(--serif);letter-spacing:-.03em}
+.st h3{font:600 clamp(17px,1.4vw,22px)/1.2 var(--sans);letter-spacing:-.01em;margin-top:12px;max-width:18ch}
+.st p{font-size:15px;line-height:1.45;max-width:30ch}
+.st .tag{display:inline-block;margin-top:14px;padding:8px 12px;border-radius:8px;background:rgba(61,31,22,.07);font:600 12px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.cx{margin-top:8px;border-radius:var(--r);background:var(--degrade);color:var(--leveza);min-height:clamp(200px,22vw,320px);padding:clamp(18px,2vw,32px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);align-items:end}
+.cx .lb{grid-column:1/-1;align-self:start;margin-bottom:auto;padding-bottom:40px;display:flex;align-items:center;gap:12px}
+.cx p.big{grid-column:1/8;font:400 clamp(28px,3.6vw,58px)/1.04 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.cx div{grid-column:9/13;font-size:15px;line-height:1.45}
+@media (max-width:1000px){.st-row{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.st-row{grid-template-columns:1fr}.st{min-height:220px}}
+@media (max-width:860px){.cx p.big,.cx div{grid-column:1/-1}.cx div{margin-top:18px}}
+</style>
+<section class="sec" id="como-funciona">
+  <div class="wrap">
+    <header class="sh">
+      <div class="sh-top"><span class="lb pill">01</span></div>
+      <div class="g12"><h2 data-words>Como funciona</h2><p class="lead">Quatro etapas, com o escritório acompanhando todas.</p></div>
+    </header>
+    <div class="st-row" data-stagger>
+      <article class="st">
+        <div><div class="st-top"><span class="st-n">1</span><svg class="ico" aria-hidden="true"><use href="#i-file-arrow-up"/></svg></div><h3>Você envia o processo</h3></div>
+        <div><p>Número do processo, fase atual e valor estimado.</p><span class="tag">Por WhatsApp ou formulário</span></div>
+      </article>
+      <article class="st">
+        <div><div class="st-top"><span class="st-n">2</span><svg class="ico" aria-hidden="true"><use href="#i-magnifying-glass"/></svg></div><h3>Analisamos e fazemos a proposta</h3></div>
+        <div><p>Análise jurídica do processo e proposta por escrito, com o valor exato que o cliente recebe.</p><span class="tag">Em até 5 dias úteis</span></div>
+      </article>
+      <article class="st">
+        <div><div class="st-top"><span class="st-n">3</span><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg></div><h3>Você revisa com o cliente</h3></div>
+        <div><p>O contrato de cessão passa pelo escritório antes da assinatura. Nada é fechado sem o advogado.</p><span class="tag">Contrato em 3 a 5 dias</span></div>
+      </article>
+      <article class="st">
+        <div><div class="st-top"><span class="st-n">4</span><svg class="ico" aria-hidden="true"><use href="#i-hand-coins"/></svg></div><h3>Cliente e escritório recebem</h3></div>
+        <div><p>Pagamento à vista na conta do cliente e pagamento dos honorários do escritório, logo depois da assinatura do contrato.</p><span class="tag">Pix em até 48 horas</span></div>
+      </article>
+    </div>
+    <span class="nt">Prazos aprovados. Falta só confirmar se o contrato sempre passa pelo advogado antes da assinatura.</span>
+    <div class="cx dk rv">
+      <p class="lb cx-lb"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-vault"/></svg>Diferencial</span></p>
+      <p class="big">Capital disponível para comprar. Sem fila de espera.</p>
+      <div><p>A Plenamare tem recursos para fechar as compras no prazo. O escritório recebe a resposta sem espera e o cliente não fica pendurado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 VANTAGENS ============ -->
+<style>
+.vt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(12px,2vw,28px)}
+.vt li{border-top:1px solid var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:12px}
+.vt-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.vt i{font:600 11px/1 var(--sans);letter-spacing:.1em;opacity:.55;font-style:normal;font-variant-numeric:tabular-nums}
+.vt h3{font:600 clamp(19px,1.6vw,25px)/1.2 var(--sans);letter-spacing:-.015em;max-width:22ch}
+.vt p{font-size:16px;line-height:1.5;max-width:40ch}
+.tm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);row-gap:32px;align-items:end;margin-top:clamp(56px,7vw,110px);border-top:1px solid var(--rule);padding-top:clamp(28px,3vw,44px)}
+.tm-t{grid-column:1/5;display:flex;flex-direction:column;gap:14px;align-self:start}
+.tm-t p:not(.lb){font:400 clamp(26px,2.6vw,42px)/1.08 var(--serif);letter-spacing:-.015em;max-width:14ch}
+.tm ul{grid-column:5/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+.tm li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.tm .slot{width:100%;aspect-ratio:1;border-radius:50%;padding:18px;font-size:11px}
+.tm-ph{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--card)}.tm-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.tm h3{font:600 clamp(17px,1.4vw,21px)/1.2 var(--sans);letter-spacing:-.01em}
+.tm li p{font-size:14px;opacity:.75;margin-top:-8px}
+@media (max-width:860px){.tm-t,.tm ul{grid-column:1/-1}}
+@media (max-width:520px){.tm ul{gap:10px}.tm .slot{padding:8px;font-size:9.5px}.tm h3{font-size:14.5px}.tm li p{font-size:12.5px}}
+</style>
+<section class="sec" id="vantagens">
+  <div class="wrap">
+    <header class="sh">
+      <div class="sh-top"><span class="lb pill">02</span></div>
+      <div class="g12"><h2 data-words>Vantagens</h2><p class="lead">O que muda na rotina de quem trabalha com a Plenamare.</p></div>
+    </header>
+    <ol class="vt" data-stagger>
+      <li><div class="vt-top"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg><i>01</i></div><h3>Honorários pagos sem esperar o fim do processo</h3><p>Quando a Plenamare compra o crédito, paga também todos os honorários advocatícios do escritório, contratuais e de sucumbência. O trabalho já feito é remunerado agora, e não daqui a anos.</p></li>
+      <li><div class="vt-top"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg><i>02</i></div><h3>O cliente continua sendo seu</h3><p>A Plenamare não procura os clientes de escritórios parceiros por conta própria. Toda conversa passa pelo advogado. Se o escritório autorizar, a Plenamare fala direto com o cliente.</p></li>
+      <li><div class="vt-top"><svg class="ico" aria-hidden="true"><use href="#i-folders"/></svg><i>03</i></div><h3>A carteira inteira, não só o melhor processo</h3><p>Analisamos todos os processos trabalhistas do escritório de uma vez, inclusive os de valor menor.</p></li>
+      <li><div class="vt-top"><svg class="ico" aria-hidden="true"><use href="#i-chat-circle-text"/></svg><i>04</i></div><h3>Atendimento direto, processo a processo</h3><p>Um responsável dedicado só aos parceiros fala com o escritório pelo WhatsApp. E um painel online mostra em que etapa está cada processo enviado.</p></li>
+    </ol>
+    <div class="tm">
+      <div class="tm-t rv"><p class="lb pill">Os sócios</p><p>Quem está por trás da Plenamare.</p></div>
+      <ul data-stagger>
+        <li><div class="tm-ph"><img src="img/socio-breno.webp" width="900" height="900" loading="lazy" decoding="async" alt="Breno Barreto, diretor de operações da Plenamare"></div><h3>Breno Barreto</h3><p>Diretor de operações</p></li>
+        <li><div class="tm-ph"><img src="img/socio-lucas.webp" width="900" height="900" loading="lazy" decoding="async" alt="Lucas Midlej, diretor executivo da Plenamare"></div><h3>Lucas Midlej</h3><p>Diretor executivo</p></li>
+        <li><div class="tm-ph"><img src="img/socio-guilherme.webp" width="900" height="900" loading="lazy" decoding="async" alt="Guilherme José de Paula, diretor de tecnologia da Plenamare"></div><h3>Guilherme José de Paula</h3><p>Diretor de tecnologia</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 PARCERIA ============ -->
+<style>
+.pa{background:var(--paper)}
+.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tr article{border-radius:var(--r);padding:clamp(18px,2vw,30px);display:flex;flex-direction:column;gap:18px;background:var(--card);color:var(--ink);min-height:clamp(280px,22vw,340px);transition:translate .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.tr h3{font:400 clamp(30px,3vw,48px)/1 var(--serif);letter-spacing:-.02em}
+.tr .req{font:600 14px/1.35 var(--sans);opacity:.85}
+.tr ul{margin-top:auto;border-top:1px solid var(--rule)}
+.tr ul li{padding-block:11px;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.4;display:flex;gap:10px}
+.tr ul li::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;margin-top:8px;flex:none;opacity:.6}
+.pa-note{margin-top:clamp(20px,2.4vw,36px)}
+@media (max-width:900px){.tr{grid-template-columns:1fr}.tr article{min-height:0}}
+</style>
+<section class="sec pa" id="parceria">
+  <div class="wrap">
+    <header class="sh">
+      <div class="sh-top"><span class="lb pill">03</span></div>
+      <div class="g12"><h2 data-words>Parceria</h2><p class="lead">Para escritórios que trabalham com a Plenamare de forma contínua, as condições melhoram com o tempo.</p></div>
+    </header>
+    <div class="tr" data-stagger>
+      <article>
+        <p class="lb pill">Nível 1</p>
+        <h3>Escritório parceiro</h3>
+        <p class="req">A partir do <span class="ph">primeiro processo</span> enviado</p>
+        <ul><li>Todas as vantagens desta página</li><li><span class="ph">Sistema de acompanhamento processual</span></li></ul>
+      </article>
+      <article>
+        <p class="lb pill">Nível 2</p>
+        <h3>Parceiro recorrente</h3>
+        <p class="req">A partir de <span class="ph">X processos por mês</span></p>
+        <ul><li>Tudo do nível 1</li><li>Análise com prioridade na fila</li><li>Relatório mensal da carteira</li><li>Apoio em cálculos</li><li>Benefícios exclusivos</li></ul>
+      </article>
+      <article>
+        <p class="lb pill">Nível 3</p>
+        <h3>Parceiro estratégico</h3>
+        <p class="req">A partir de <span class="ph">X processos por mês</span></p>
+        <ul><li>Tudo do nível 2</li><li>Condições especiais de <span class="ph">a definir</span></li><li>Encontros e conteúdos jurídicos exclusivos</li></ul>
+      </article>
+    </div>
+    <span class="nt pa-note">Níveis aprovados. Falta definir quantos processos por mês valem para os níveis 2 e 3 e as condições especiais do nível 3, e confirmar com o Guilherme o sistema de acompanhamento processual no nível 1. Antes de publicar, validar com o jurídico: os benefícios ficam ligados ao escritório, sem anunciar comissão por indicação de cliente.</span>
+  </div>
+</section>
+
+<!-- ============ O QUE COMPRAMOS ============ -->
+<style>
+.facts div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding-block:11px;border-top:1px solid var(--rule)}.facts div:last-child{border-bottom:1px solid var(--rule)}
+.facts dt{font:600 11px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;opacity:.6;padding-top:2px}.facts dd{font-size:15px;line-height:1.4}
+.cr .statement{grid-column:1/8;font:400 clamp(34px,5vw,84px)/1 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.cr .facts{grid-column:8/13;margin-top:0;align-self:end}
+@media (max-width:860px){.cr .statement,.cr .facts{grid-column:1/-1}.cr .facts{margin-top:32px}}
+</style>
+<section class="sec cr" id="criterios" style="padding-bottom:clamp(40px,6vw,90px)">
+  <div class="wrap">
+    <header class="sh"><div class="sh-top"><span class="lb pill">O que compramos</span></div></header>
+    <div class="g12">
+      <p class="statement rv">Processos trabalhistas contra empresas solventes, com valor a receber.</p>
+      <div class="facts rv">
+        <dl>
+          <div><dt>Fase</dt><dd>Após acórdão em 2º grau</dd></div>
+          <div><dt>Valor</dt><dd>Processos de todos os valores</dd></div>
+          <div><dt>Empresas</dt><dd>Empresas solventes, com capacidade de pagamento</dd></div>
+          <div><dt>Região</dt><dd>Todo o Brasil</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS ============ -->
+<style>
+.dp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dp .slot{min-height:clamp(240px,22vw,320px)}
+@media (max-width:860px){.dp{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="depoimentos" style="padding-top:clamp(40px,6vw,90px)">
+  <div class="wrap">
+    <header class="sh"><div class="sh-top"><span class="lb pill">Depoimentos</span></div></header>
+    <div class="dp" data-stagger>
+      <div class="slot"><span>Depoimento de advogado parceiro<br>Nome, escritório e cidade</span></div>
+      <div class="slot"><span>Depoimento de advogado parceiro<br>Nome, escritório e cidade</span></div>
+      <div class="slot"><span>Depoimento de advogado parceiro<br>Nome, escritório e cidade</span></div>
+    </div>
+    <span class="nt">Coletar com parceiros ativos, por escrito ou em vídeo. A página só vai ao ar com depoimentos reais.</span>
+  </div>
+</section>
+
+<!-- ============ 04 DÚVIDAS ============ -->
+<style>
+.fq{border-top:1px solid var(--rule)}
+.fq details{border-bottom:1px solid var(--rule)}
+.fq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 32px;gap:20px;align-items:center;padding-block:clamp(18px,2vw,26px);font:600 clamp(18px,1.6vw,24px)/1.25 var(--sans);letter-spacing:-.015em}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary b{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule);display:grid;place-items:center;font-weight:400;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .25s}
+.fq details[open] summary b{transform:rotate(45deg);background:var(--acolhimento);color:var(--leveza);box-shadow:none}
+.fq details[open] .ans{animation:ans .6s cubic-bezier(.2,.7,.2,1)}@keyframes ans{from{opacity:0;transform:translateY(-8px)}}
+.fq .ans{padding-bottom:clamp(20px,2vw,28px);max-width:68ch;font-size:16.5px;line-height:1.55}
+.fq-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px)}
+.fq-g .fq{grid-column:1/10}
+@media (max-width:860px){.fq-g .fq{grid-column:1/-1}}
+</style>
+<section class="sec" id="duvidas">
+  <div class="wrap">
+    <header class="sh">
+      <div class="sh-top"><span class="lb pill">04</span></div>
+      <div class="g12"><h2 data-words>Dúvidas</h2><p class="lead">As perguntas que o advogado costuma fazer antes de enviar o primeiro processo.</p></div>
+    </header>
+    <div class="fq-g">
+      <div class="fq" data-stagger>
+        <details open><summary>A venda do crédito pelo cliente é permitida?<b aria-hidden="true">+</b></summary><div class="ans"><p>Sim. A cessão de crédito tem previsão expressa no artigo 286 do Código Civil, e o TST tem entendimento pacífico que admite a cessão do crédito trabalhista. Quem decide vender é o próprio cliente, com a orientação do advogado.</p></div></details>
+        <details><summary>Quanto o cliente recebe?<b aria-hidden="true">+</b></summary><div class="ans"><p>Depende da fase do processo, do valor e da empresa.</p></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<style>
+.ct{background:var(--acolhimento);color:var(--leveza);position:relative;overflow:hidden}
+.ct::before{content:"";position:absolute;inset:-20%;background:radial-gradient(30% 40% at 85% 20%,rgba(142,71,54,.5),transparent 70%),radial-gradient(30% 40% at 10% 90%,rgba(46,20,13,.6),transparent 70%);filter:blur(30px)}
+.ct .wrap{position:relative}
+.ct-t{grid-column:1/7;display:flex;flex-direction:column;gap:22px}
+.ct-ph{aspect-ratio:4/5;max-width:300px;margin:6px 0 0}
+.ct-t h2{font:400 clamp(44px,6.4vw,112px)/.94 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+.ct-t p{max-width:44ch;font-size:17px}
+.ct-wa{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;border-top:1px solid rgba(255,249,238,.25);padding-top:14px;max-width:440px}.ct-wa+.ct-wa{border-top:0;padding-top:0;margin-top:-8px}.ct-wa a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,249,238,.35);text-underline-offset:4px;transition:text-decoration-color .3s}.ct-wa a:hover{text-decoration-color:currentColor}
+.fm{grid-column:8/13;background:var(--leveza);color:var(--ink);border-radius:var(--r);padding:clamp(20px,2.2vw,34px);display:grid;gap:14px;align-self:start}
+.fm label{display:grid;gap:7px;font:600 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.fm input,.fm select{width:100%;min-height:50px;padding:0 14px;border-radius:10px;border:1px solid rgba(61,31,22,.28);background:#fff;font:400 16px/1.2 var(--sans);letter-spacing:0;text-transform:none}
+.fm input:focus,.fm select:focus{outline:2px solid var(--confianca-2);outline-offset:1px}
+.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fm button{margin-top:6px;min-height:54px;border-radius:999px;background:var(--confianca);color:var(--leveza);font:600 16px/1 var(--sans);transition:background .25s}
+.fm button:hover{background:var(--confianca-2)}
+.fm .ok{display:none;padding:14px;border-radius:10px;background:rgba(34,72,112,.1);font-size:15px;line-height:1.45}
+.fm.sent .ok{display:block}
+.fm small{font-size:12.5px;line-height:1.45;opacity:.7}
+@media (max-width:860px){.ct-t,.fm{grid-column:1/-1}.fm{margin-top:36px}}
+@media (max-width:480px){.fm .two{grid-template-columns:1fr}}
+</style>
+<section class="sec ct dk" id="contato">
+  <div class="wrap g12">
+    <div class="ct-t rv">
+      <p class="lb pill">Seja parceiro</p>
+      <h2 data-words>Vamos conversar sobre a sua carteira.</h2>
+      <p>Conte um pouco sobre o escritório. O time de parcerias responde em até 5 minutos pelo WhatsApp, em qualquer dia e horário.</p>
+      <figure class="ct-ph frame rv"><img src="img/equipe-parcerias.webp" width="1040" height="1300" loading="lazy" decoding="async" alt="Colaborador da Plenamare no escritório"></figure>
+      <p class="ct-wa"><svg class="ico" style="width:26px;height:26px;align-self:center" aria-hidden="true"><use href="#i-whatsapp-logo"/></svg><span class="lb" style="opacity:.6">Prefere chamar direto?</span><a href="https://wa.me/5561991867231?text=Ol%C3%A1%2C%20sou%20advogado%20e%20quero%20conhecer%20a%20parceria%20com%20a%20Plenamare." target="_blank" rel="noopener">(61) 99186-7231</a></p>
+      <p class="ct-wa"><svg class="ico" style="width:26px;height:26px;align-self:center" aria-hidden="true"><use href="#i-envelope-simple"/></svg><span class="lb" style="opacity:.6">Ou por e-mail</span><a href="mailto:contato@plenamare.com.br">contato@plenamare.com.br</a></p>
+    </div>
+    <form class="fm rv" novalidate>
+      <label>Nome<input name="nome" autocomplete="name" required></label>
+      <div class="two">
+        <label>OAB e UF<input name="oab" placeholder="000000 / SP" required></label>
+        <label>WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></label>
+      </div>
+      <label>Escritório<input name="escritorio" autocomplete="organization"></label>
+      <label>Processos trabalhistas ativos
+        <select name="volume"><option value="">Selecione</option><option>Até 10</option><option>De 11 a 50</option><option>De 51 a 200</option><option>Mais de 200</option></select>
+      </label>
+      <button type="submit">Quero ser parceiro</button>
+      <p class="ok" role="status">Formulário de demonstração. No site final, o envio vai direto para o time de parcerias.</p>
+      <small>Ao enviar, você concorda em receber o contato da Plenamare sobre a parceria.</small>
+      <span class="nt">Definir se o envio vai para o WhatsApp (61) 99186-7231, para o contato@plenamare.com.br ou para um CRM, e quem responde.</span>
+    </form>
+  </div>
+</section>
+
+<!-- ============ RODAPÉ ============ -->
+<style>
+.end{padding-top:clamp(40px,6vw,90px)}
+.end-sym{width:clamp(72px,9vw,140px);margin:clamp(24px,4vw,60px) auto clamp(48px,6vw,90px);color:var(--sereno)}
+.end-t{text-align:center;font:400 clamp(32px,5.4vw,96px)/1 var(--serif);letter-spacing:-.025em;padding:clamp(8px,2vw,32px) var(--gut) clamp(48px,7vw,110px);text-wrap:balance}
+.foot{border-top:1px solid var(--rule);padding-block:22px 30px;display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center}
+.foot svg{width:150px;color:var(--sereno)}.foot p{font-size:13px;opacity:.75}
+.foot p a{font:inherit;letter-spacing:0;text-transform:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
+.foot a{font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+</style>
+<footer class="end">
+  <svg class="ic i-sym end-sym" aria-hidden="true"><use href="#pm-sym"/></svg>
+  <div class="wrap">
+    <div class="foot">
+      <svg class="ic i-h" role="img" aria-label="Plenamare Ativos Judiciais"><use href="#pm-h"/></svg>
+      <p>CNPJ 64.534.322/0001-01 · <a href="mailto:contato@plenamare.com.br">contato@plenamare.com.br</a> · <span class="ph">Endereço</span></p>
+      <a href="#topo" data-go="topo">Voltar ao topo</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ NOTAS DO WIREFRAME ============ -->
+<style>
+.wf{position:fixed;z-index:60;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:#2e140d;color:var(--leveza);box-shadow:0 12px 30px -12px rgba(0,0,0,.5);font:600 12px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.wf button{min-height:36px;padding:0 12px;border-radius:10px;background:var(--prosperidade);color:#2e140d;font:600 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+body.clean .wf button{background:rgba(255,249,238,.16);color:var(--leveza)}
+@media (max-width:520px){.wf span{display:none}}
+</style>
+<div class="wf" role="region" aria-label="Notas do wireframe"><span>Wireframe v1 · 09/12</span><button type="button" id="wfBtn" aria-pressed="true">Notas: ligadas</button></div>
+
+<script>
+(function(){
+  var d=document, root=d.documentElement; root.classList.add('js');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  d.querySelectorAll('[data-go]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=d.getElementById(a.getAttribute('data-go')); if(!t) return;
+      e.preventDefault(); t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    });
+  });
+  var links={}; d.querySelectorAll('.nl').forEach(function(a){links[a.getAttribute('data-go')]=a;});
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(en){
+      var l=links[en.target.id]; if(l) l.classList.toggle('on',en.isIntersecting);
+    });},{rootMargin:'-45% 0px -54% 0px'});
+    Object.keys(links).forEach(function(id){var s=d.getElementById(id); if(s) so.observe(s);});
+  }
+
+  // divide um texto em palavras, preservando itálicos e quebras
+  function words(el){
+    var i=0;
+    (function walk(n){
+      [].slice.call(n.childNodes).forEach(function(c){
+        if(c.nodeType===3){
+          var fr=d.createDocumentFragment();
+          c.nodeValue.split(/(\s+)/).forEach(function(t){
+            if(!t) return;
+            if(/^\s+$/.test(t)){ fr.appendChild(d.createTextNode(' ')); return; }
+            var w=d.createElement('span'); w.className='w'; w.textContent=t; w.style.setProperty('--i',i++); fr.appendChild(w);
+          });
+          n.replaceChild(fr,c);
+        } else if(c.nodeType===1 && !c.classList.contains('nt') && !c.classList.contains('ph')){ walk(c); }
+      });
+    })(el);
+    return [].slice.call(el.querySelectorAll('.w'));
+  }
+  d.querySelectorAll('[data-words]').forEach(words);
+  d.querySelectorAll('[data-stagger]').forEach(function(g){ [].slice.call(g.children).forEach(function(c,i){ c.style.setProperty('--i',i); }); });
+  var fills=[].slice.call(d.querySelectorAll('[data-fill]')).map(function(el){ return {el:el, w:words(el)}; });
+
+  // entradas ao rolar
+  var targets=d.querySelectorAll('.rv,[data-words],[data-stagger],.sh');
+  if('IntersectionObserver' in window && !reduce){
+    var ro=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in'); ro.unobserve(en.target);}
+    });},{rootMargin:'0px 0px -8% 0px',threshold:.05});
+    targets.forEach(function(el){ro.observe(el);});
+  } else { targets.forEach(function(el){el.classList.add('in');}); fills.forEach(function(f){ f.w.forEach(function(w){w.classList.add('on');}); }); }
+
+  // texto que acende com a rolagem, menu que some ao descer
+  var nav=d.querySelector('.nav'), lastY=window.pageYOffset, tick=false;
+  function onScroll(){
+    tick=false;
+    var y=window.pageYOffset, vh=window.innerHeight;
+    if(!reduce) fills.forEach(function(f){
+      var r=f.el.getBoundingClientRect(); if(r.bottom<-200||r.top>vh+200) return;
+      var p=Math.max(0,Math.min(1,(vh*.85-r.top)/(r.height+vh*.25))), n=Math.round(p*f.w.length);
+      f.w.forEach(function(w,i){ w.classList.toggle('on',i<n); });
+    });
+    nav.classList.toggle('hide', y>lastY && y>320);
+    lastY=y;
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(onScroll);} },{passive:true});
+  onScroll();
+
+  // texto dos botões que rola ao passar o mouse
+  d.querySelectorAll('.btn,.nav-cta,.fm button').forEach(function(b){
+    var t=[].slice.call(b.childNodes).filter(function(n){ return n.nodeType===3 && n.nodeValue.trim(); })[0]; if(!t) return;
+    var txt=t.nodeValue.trim(), r=d.createElement('span'); r.className='roll'; r.setAttribute('data-t',txt);
+    var i=d.createElement('span'); i.textContent=txt; r.appendChild(i); b.replaceChild(r,t);
+  });
+
+  // notas do wireframe: liga e desliga as marcações para ver a página limpa
+  var b=d.getElementById('wfBtn');
+  b.addEventListener('click',function(){
+    var off=d.body.classList.toggle('clean');
+    b.textContent=off?'Notas: desligadas':'Notas: ligadas'; b.setAttribute('aria-pressed',off?'false':'true');
+  });
+
+  // formulário de demonstração
+  var f=d.querySelector('.fm');
+  f.addEventListener('submit',function(e){ e.preventDefault(); f.classList.add('sent'); f.querySelector('.ok').focus&&f.querySelector('.ok').setAttribute('tabindex','-1'); });
+})();
+</script>
+</body>
+</html>

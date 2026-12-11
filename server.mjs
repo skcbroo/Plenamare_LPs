@@ -4,11 +4,10 @@
 import { createServer } from "node:http";
 import sirv from "sirv";
 
-const serve = sirv("dist", {
+// assets com hash no nome → cache forte; o resto (html) leva cache curto.
+const opcoes = {
   gzip: true,
   brotli: true,
-  // assets do Astro têm hash no nome → podem ser cacheados forte;
-  // o sirv aplica cache curto no resto (html).
   setHeaders(res, pathname) {
     if (pathname.startsWith("/_astro/") || pathname.startsWith("/fonts/")) {
       res.setHeader("cache-control", "public, max-age=31536000, immutable");
@@ -16,11 +15,18 @@ const serve = sirv("dist", {
       res.setHeader("cache-control", "public, max-age=300");
     }
   },
-});
+};
+
+// Site principal (Astro → dist/).
+const serveSite = sirv("dist", opcoes);
+// LP de advogados: HTML estático pronto, servido no subdomínio advogados.plenamare.com.br.
+const serveAdvogados = sirv("plenamare-advogados/site", opcoes);
 
 const port = process.env.PORT || 3000;
 
 createServer((req, res) => {
+  const host = (req.headers.host || "").toLowerCase();
+  const serve = host.startsWith("advogados.") ? serveAdvogados : serveSite;
   serve(req, res, () => {
     res.statusCode = 404;
     res.setHeader("content-type", "text/html; charset=utf-8");
