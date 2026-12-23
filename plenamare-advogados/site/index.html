@@ -291,7 +291,6 @@ html.js .frame.rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezi
 .tr ul{margin-top:auto;border-top:1px solid var(--rule)}
 .tr ul li{padding-block:11px;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.4;display:flex;gap:10px}
 .tr ul li::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;margin-top:8px;flex:none;opacity:.6}
-.pa-note{margin-top:clamp(20px,2.4vw,36px)}
 @media (max-width:900px){.tr{grid-template-columns:1fr}.tr article{min-height:0}}
 </style>
 <section class="sec pa" id="parceria">
@@ -320,7 +319,6 @@ html.js .frame.rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezi
         <ul><li>Tudo do nível 2</li><li>Condições especiais de negociação</li><li>Encontros e conteúdos jurídicos exclusivos</li></ul>
       </article>
     </div>
-    <span class="nt pa-note">Níveis aprovados. Falta definir quantos processos por mês valem para os níveis 2 e 3 e as condições especiais do nível 3, e confirmar com o Guilherme o sistema de acompanhamento processual no nível 1. Antes de publicar, validar com o jurídico: os benefícios ficam ligados ao escritório, sem anunciar comissão por indicação de cliente.</span>
   </div>
 </section>
 
@@ -349,23 +347,6 @@ html.js .frame.rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezi
   </div>
 </section>
 
-<!-- ============ DEPOIMENTOS ============ -->
-<style>
-.dp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.dp .slot{min-height:clamp(240px,22vw,320px)}
-@media (max-width:860px){.dp{grid-template-columns:1fr}}
-</style>
-<section class="sec" id="depoimentos" style="padding-top:clamp(40px,6vw,90px);display:none">
-  <div class="wrap">
-    <header class="sh"><div class="sh-top"><span class="lb pill">Depoimentos</span></div></header>
-    <div class="dp" data-stagger>
-      <div class="slot"><span>Depoimento de advogado parceiro<br>Nome, escritório e cidade</span></div>
-      <div class="slot"><span>Depoimento de advogado parceiro<br>Nome, escritório e cidade</span></div>
-      <div class="slot"><span>Depoimento de advogado parceiro<br>Nome, escritório e cidade</span></div>
-    </div>
-    <span class="nt">Coletar com parceiros ativos, por escrito ou em vídeo. A página só vai ao ar com depoimentos reais.</span>
-  </div>
-</section>
 
 <!-- ============ 04 DÚVIDAS ============ -->
 <style>
@@ -570,6 +551,14 @@ body.clean .wf button{background:rgba(255,249,238,.16);color:var(--leveza)}
         f.classList.remove('sending'); f.classList.add('sent');
         if(btn){ btn.textContent='Enviado ✓'; }
         var ok=f.querySelector('.ok'); if(ok){ ok.setAttribute('tabindex','-1'); ok.focus&&ok.focus(); }
+        // Google Ads — conversão: formulário enviado com sucesso
+        if(typeof gtag==='function'){
+          gtag('event', 'conversion', {
+            'send_to': 'AW-17890692819/XoB0CIXNq9MdENOd-dJC',
+            'value': 1.0,
+            'currency': 'BRL'
+          });
+        }
       })
       .catch(function(){
         f.classList.remove('sending'); f.classList.add('error');
@@ -577,6 +566,28 @@ body.clean .wf button{background:rgba(255,249,238,.16);color:var(--leveza)}
       });
   });
 })();
+</script>
+<style>
+.wa-float{position:fixed;right:clamp(16px,4vw,28px);bottom:clamp(16px,4vw,28px);z-index:900;display:grid;place-items:center;width:60px;height:60px;border-radius:999px;background:#25d366;color:#fff;box-shadow:0 10px 26px -6px rgba(18,44,52,.45),0 2px 6px rgba(18,44,52,.2);transition:transform .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s cubic-bezier(.22,.61,.36,1);-webkit-tap-highlight-color:transparent}
+.wa-float svg{width:32px;height:32px}
+.wa-float:hover,.wa-float:focus-visible{transform:scale(1.08);box-shadow:0 16px 34px -8px rgba(18,44,52,.5),0 3px 8px rgba(18,44,52,.25)}
+.wa-float:focus-visible{outline:3px solid rgba(37,211,102,.55);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.wa-float{transition:none}}
+</style>
+<a class="wa-float" href="https://wa.me/5561991867231?text=Ol%C3%A1%2C%20sou%20advogado%20e%20quero%20conhecer%20a%20parceria%20com%20a%20Plenamare." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg aria-hidden="true" focusable="false"><use href="#i-whatsapp-logo"/></svg>
+</a>
+<!-- Google Ads — conversão: clique em qualquer link de WhatsApp -->
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+  if (!link || typeof gtag !== 'function') return;
+  gtag('event', 'conversion', {
+    'send_to': 'AW-17890692819/XoB0CIXNq9MdENOd-dJC',
+    'value': 1.0,
+    'currency': 'BRL'
+  });
+}, true);
 </script>
 </body>
 </html>
